@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import InquiryForm from '@/components/InquiryForm';
 import Photo from '@/components/Photo';
+import PhotoCarousel from '@/components/PhotoCarousel';
 import ServiceLink from '@/components/ServiceLink';
 import { getInstagramPosts } from '@/lib/instagram';
-import { photoSrc } from '@/lib/photos';
+import { galleryPhotos, photoSrc } from '@/lib/photos';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, SAMPLE_MENUS, SERVICES } from '@/lib/site-content';
 
 // Re-rendered hourly so the Instagram feed stays current.
@@ -15,7 +16,9 @@ const DESCRIPTION =
   'Gaby Mendez is a Cuban-American private chef in Miami. Weekly cooking at home, specialized meal prep, retreats, and dinner parties across South Florida.';
 const URL = 'https://www.mytailoredtaste.com/';
 
-const cakePhoto = photoSrc('cake');
+const openingPhoto = photoSrc('opening');
+const OPENING_ALT =
+  'Three plates of meatballs on soft polenta in an orange sauce, spooned with pesto and each topped with a basil leaf';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -26,10 +29,10 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: URL,
-    ...(cakePhoto ? { images: [{ url: cakePhoto, alt: 'Cake with pomegranate and thyme' }] } : {}),
+    ...(openingPhoto ? { images: [{ url: openingPhoto, alt: OPENING_ALT }] } : {}),
   },
   twitter: {
-    card: cakePhoto ? 'summary_large_image' : 'summary',
+    card: openingPhoto ? 'summary_large_image' : 'summary',
     title: TITLE,
     description: DESCRIPTION,
   },
@@ -101,20 +104,21 @@ export default async function HomePage() {
             <a href="#inquire" className="btn btn-primary">
               Plan a menu with me
             </a>
-            <a href="#menus" className="link">
-              See sample menus
-            </a>
+            {SAMPLE_MENUS.length > 0 && (
+              <a href="#menus" className="link">
+                See sample menus
+              </a>
+            )}
           </div>
         </div>
-        <figure className="spread-plate">
+        <div className="spread-plate">
           <Photo
-            slot="cake"
-            alt="A white frosted cake dotted with pomegranate seeds and sprigs of thyme, on a glass stand on a weathered wooden table outdoors"
+            slot="opening"
+            alt={OPENING_ALT}
             sizes="(min-width: 60rem) 52vw, 100vw"
             priority
           />
-          <figcaption>Cake with pomegranate and thyme</figcaption>
-        </figure>
+        </div>
       </section>
 
       <section className="note" id="meet-gaby" aria-labelledby="note-heading">
@@ -147,70 +151,45 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="menus" id="menus" aria-labelledby="menus-heading">
-        <div className="menus-inner">
-          <div>
+      {SAMPLE_MENUS.length > 0 && (
+        <section className="menus" id="menus" aria-labelledby="menus-heading">
+          {/* Source order is the phone order: heading, the sheet, then the
+              ask, so the section ends on the invitation. The plate shows only
+              from 48rem, where the grid sets it beside the sheet. */}
+          <div className="menus-inner">
             <header className="menus-head">
               <h2 id="menus-heading">A few menus from my kitchen</h2>
               <p className="menus-sample">Three sample menus, to give you an idea.</p>
             </header>
+            <div className="menus-plate">
+              <Photo
+                slot="dish"
+                alt="A fillet of white fish under a pistachio crust on a bright green purée, with a small terracotta dish of roasted sides"
+                sizes="(min-width: 93rem) 26rem, (min-width: 54rem) 28vw, 15rem"
+              />
+            </div>
             <div className="menus-card">
-              {SAMPLE_MENUS.map(menu => (
-                <section className="menu" key={menu.occasion}>
+              {SAMPLE_MENUS.map((menu, i) => (
+                <section className="menu" key={i}>
                   <h3>{menu.occasion}</h3>
-                  <ul>
-                    {menu.dishes.map(dish => (
-                      <li key={dish}>{dish}</li>
+                  <ul role="list">
+                    {menu.dishes.map((dish, j) => (
+                      <li key={j}>{dish}</li>
                     ))}
                   </ul>
                 </section>
               ))}
             </div>
-            <p className="section-ask">
-              <a href="#inquire" className="link">
+            <p className="menus-ask">
+              <a href="#inquire" className="btn btn-outline">
                 Plan a menu with me
               </a>
             </p>
           </div>
-          <div className="menus-plate">
-            <Photo
-              slot="dish"
-              alt="Saucy rice with chicken, peas and red pepper on a white plate, with two halves of lime"
-              sizes="(min-width: 60rem) 38vw, 100vw"
-            />
-            {/* Joins from 60rem, where the menu sheet is tall enough for two. */}
-            <Photo
-              slot="dish-2"
-              alt="A whole roasted fish under slices of lime on a white platter, with dishes of roasted zucchini and browned potatoes"
-              sizes="(min-width: 60rem) 38vw, 1px"
-            />
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Four plates edge to edge; two by two on a phone. */}
-      <div className="plates">
-        <Photo
-          slot="row-1"
-          alt="Three plates of meatballs on soft polenta in an orange sauce, spooned with pesto and each topped with a basil leaf"
-          sizes="(min-width: 48rem) 25vw, 50vw"
-        />
-        <Photo
-          slot="row-2"
-          alt="Grey bowls of tagliatelle in a meat sauce, each topped with a basil leaf, around a small dish of grated cheese"
-          sizes="(min-width: 48rem) 25vw, 50vw"
-        />
-        <Photo
-          slot="row-3"
-          alt="A whole fish roasted under a green herb crust on baking paper, with roasted cherry tomatoes on the vine"
-          sizes="(min-width: 48rem) 25vw, 50vw"
-        />
-        <Photo
-          slot="row-4"
-          alt="A terracotta dish of dessert covered in cream and streaked with passion fruit"
-          sizes="(min-width: 48rem) 25vw, 50vw"
-        />
-      </div>
+      <PhotoCarousel photos={galleryPhotos()} label="Photographs from my kitchen" />
 
       <section className="services" id="services" aria-labelledby="services-heading">
         <div className="services-inner">

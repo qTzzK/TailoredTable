@@ -1,15 +1,17 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { NextConfig } from 'next';
+import { SAMPLE_MENUS } from './lib/site-content';
 
 const isDev = process.env.NODE_ENV === 'development';
 
 // Photographs present in public/photos, inlined at build time for lib/photos.ts
 // (public/ is not readable from serverless functions at runtime).
-const photosDir = join(process.cwd(), 'public', 'photos');
-const photos = existsSync(photosDir)
-  ? readdirSync(photosDir).filter(name => /\.(jpe?g|png|webp|avif)$/i.test(name))
-  : [];
+const listImages = (dir: string) =>
+  existsSync(dir) ? readdirSync(dir).filter(name => /\.(jpe?g|png|webp|avif)$/i.test(name)) : [];
+const photos = listImages(join(process.cwd(), 'public', 'photos'));
+// The carousel's photographs, in public/photos/gallery.
+const gallery = listImages(join(process.cwd(), 'public', 'photos', 'gallery'));
 
 // Content-Security-Policy: 'self' everywhere, plus the exact Stripe origins
 // the site talks to. Fonts are self-hosted by next/font and Instagram images
@@ -45,6 +47,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   env: {
     TT_PHOTOS: photos.join(','),
+    TT_GALLERY: gallery.join(','),
   },
   async headers() {
     return [
@@ -58,7 +61,8 @@ const nextConfig: NextConfig = {
   // their sections on it.
   async redirects() {
     return [
-      { source: '/menus', destination: '/#menus', permanent: true },
+      // The menus section is left out while there are no sample menus.
+      { source: '/menus', destination: SAMPLE_MENUS.length > 0 ? '/#menus' : '/', permanent: SAMPLE_MENUS.length > 0 },
       { source: '/services', destination: '/#services', permanent: true },
       { source: '/contact', destination: '/#inquire', permanent: true },
       { source: '/about', destination: '/#meet-gaby', permanent: true },

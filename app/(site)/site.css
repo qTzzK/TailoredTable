@@ -52,7 +52,7 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 
 .site .nowrap { white-space: nowrap; }
 
-/* The one italic voice on the page: a caption, or Gaby signing her name. */
+/* The one italic voice on the page: Gaby signing her name. */
 .site .signoff {
   font-style: italic;
   font-size: 2rem;
@@ -276,18 +276,10 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 
 .site .spread-plate { padding-bottom: 1.25rem; }
 
-.site .spread-plate figcaption {
-  padding: 0.75rem var(--gutter) 0;
-  font-style: italic;
-  font-size: 1rem;
-  line-height: 1.4;
-  color: var(--ink-muted);
-}
-
 @media (min-width: 60rem) {
   /* Two pages on one gutter. The photograph keeps the proportions of a
      portrait page (4:5) and is sized from the height of the screen, so the
-     whole plate, its caption and the invitation sit in the first view. */
+     whole plate and the invitation sit in the first view. */
   .site .spread {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -302,7 +294,7 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
   }
 
   .site .spread-plate .photo-frame {
-    width: clamp(24rem, calc((100svh - var(--masthead-bar) - var(--stripe) - 4.75rem) * 0.8), 46vw);
+    width: clamp(24rem, calc((100svh - var(--masthead-bar) - var(--stripe) - 2.6rem) * 0.8), 46vw);
   }
 
   .site .spread-text {
@@ -348,7 +340,8 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
   to { transform: none; }
 }
 
-/* The ask, repeated after the note and under the menus. */
+/* The quiet ask at the end of the note. Under the menus the same words are a
+   button (see .menus-ask). */
 .site .section-ask,
 .site .note-letter .section-ask {
   margin-top: 1.75rem;
@@ -357,9 +350,6 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
   font-weight: 500;
   line-height: 1.4;
 }
-
-/* Under the menu sheet it sits on the sheet's own centre line. */
-.site .menus .section-ask { text-align: center; }
 
 /* ============ A NOTE FROM GABY ============ */
 .site .note { background: var(--panel); }
@@ -402,9 +392,12 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 }
 
 /* ============ MENUS ============ */
+/* On phones, one column: heading, sheet, ask. The plate is hidden there
+   (see .menus-plate) and joins beside the sheet from 48rem. */
 .site .menus-inner {
   display: grid;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 2.5rem;
   max-width: var(--page);
   margin: 0 auto;
   padding: var(--section) var(--gutter);
@@ -412,10 +405,10 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 
 .site .menus-head { max-width: 34rem; }
 
-/* Beside the menu sheet: one plate, and from 60rem a second under it, so the
-   two together run the height of the sheet. */
-.site .menus-plate { display: grid; gap: 0.5rem; }
-.site .menus-plate > :nth-child(2) { display: none; }
+/* On phones the menus go straight from the heading to the sheet; a
+   photograph between them breaks the read, and the carousel follows. */
+.site .menus-plate { display: none; }
+
 
 .site .menus-sample {
   margin-top: 0.9rem;
@@ -429,7 +422,6 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
    rule, everything centred, a title for each occasion, each dish on its own
    line and a short rule between menus. */
 .site .menus-card {
-  margin-top: 2.5rem;
   padding: clamp(2.25rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3.5rem);
   border: 1px solid var(--ink);
   text-align: center;
@@ -453,6 +445,7 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.005em;
+  text-wrap: balance;
 }
 
 .site .menu ul {
@@ -469,44 +462,114 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 
 .site .menu li + li { margin-top: 0.8em; }
 
-@media (min-width: 60rem) {
+/* The ask closes the sheet on its own centre line. */
+.site .menus-ask { text-align: center; }
+
+.site .menus-ask .btn { padding: 0.95rem 1.75rem; font-size: 1.0625rem; }
+
+/* From 48rem the plate moves beside the sheet. The heading runs across the
+   top so the plate and the sheet start on one line and face each other like
+   two pages. The plate column grows with the screen from its phone width, so
+   on a tablet the sheet keeps the room it needs for a dish to sit on one line
+   (about 7:5 at full page width). */
+@media (min-width: 48rem) {
   .site .menus-inner {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 1fr) clamp(15rem, 28vw, 26rem);
+    grid-template-areas:
+      'head  head'
+      'sheet plate'
+      'ask   .';
     align-items: start;
-    gap: clamp(3rem, 8vw, 7.5rem);
+    column-gap: clamp(3rem, 8vw, 7.5rem);
   }
 
-  /* The two plates share the height of the menu sheet, ending level with its
-     bottom edge (the link under the sheet is the margin here). Neither may
-     grow narrower than 2:3, so on a narrow desktop they stop short instead. */
+  .site .menus-head { grid-area: head; }
+  .site .menus-card { grid-area: sheet; }
+  .site .menus-ask { grid-area: ask; }
+
+  /* The plate's cell is the sheet's row, so the photograph keeps its 4:5,
+     stays in view while the menus are read, and stops level with the sheet's
+     bottom edge. */
   .site .menus-plate {
+    display: block;
+    grid-area: plate;
     align-self: stretch;
-    display: flex;
-    flex-direction: column;
-    margin-bottom: calc(1.75rem + 1.4875rem);
-    container-type: inline-size;
   }
 
   .site .menus-plate > .photo-frame {
-    flex: 1 1 0;
-    min-height: 0;
-    max-height: 150cqw;
-    aspect-ratio: auto;
+    position: sticky;
+    top: calc(var(--masthead-bar) + var(--stripe) + 2rem);
   }
-
-  .site .menus-plate > :nth-child(2) { display: block; }
 }
 
-/* A row of portrait plates, edge to edge, between the menus and the
-   services. Two by two on a phone, four across from 48rem. */
-.site .plates {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.375rem;
+/* A strip of portrait plates between the menus and the services. It runs
+   the full width of the window, edge to edge. On wider screens the plate cut
+   by the screen says there is more. It moves only when the visitor moves it: swipe,
+   trackpad, keys, or the two arrows. */
+.site .carousel {
+  /* Phones show one whole photograph at a time. */
+  --plate: 100%;
+  --plate-gap: 0.375rem;
+}
+
+.site .carousel-track {
+  display: flex;
+  gap: var(--plate-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+  /* The arrows do the scrollbar's job. */
+  scrollbar-width: none;
+}
+
+.site .carousel-track::-webkit-scrollbar { display: none; }
+
+.site .carousel-track:focus-visible { outline-offset: 4px; }
+
+.site .carousel-plate {
+  flex: 0 0 var(--plate);
+  scroll-snap-align: start;
+}
+
+.site .carousel-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.site .carousel-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.site .carousel-button:hover { background: var(--panel); border-color: var(--accent-hover); color: var(--accent-hover); }
+.site .carousel-button:active { color: var(--accent-active); }
+
+.site .carousel-button[aria-disabled='true'] {
+  border-color: var(--rule);
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: default;
 }
 
 @media (min-width: 48rem) {
-  .site .plates { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+  .site .carousel { --plate: clamp(17rem, 28vw, 26rem); --plate-gap: 0.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site .carousel-track { scroll-behavior: smooth; }
 }
 
 /* ============ SERVICES ============ */

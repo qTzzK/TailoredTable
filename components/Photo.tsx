@@ -23,7 +23,11 @@ export default function Photo({ slot, alt, sizes, priority, className }: PhotoPr
       <div className={`${frameClass} photo-frame-empty`} role="img" aria-label={`Photograph to come: ${alt}`}>
         <p className="photo-frame-note">
           <span className="photo-frame-what">{PHOTO_SLOTS[slot].brief}</span>
-          <span className="photo-frame-file">public/photos/{slot}.jpg</span>
+          {/* The file name is a note for whoever supplies the photograph, not
+              for visitors. */}
+          {process.env.NODE_ENV !== 'production' && (
+            <span className="photo-frame-file">public/photos/{slot}.jpg</span>
+          )}
         </p>
       </div>
     );

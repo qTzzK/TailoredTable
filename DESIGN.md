@@ -72,11 +72,6 @@ typography:
     fontSize: "1.1875rem"
     fontWeight: 400
     lineHeight: 1.6
-  caption:
-    fontFamily: "Baskervville, Baskerville, 'Libre Baskerville', Georgia, 'Times New Roman', serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.4
   signoff:
     fontFamily: "Baskervville, Baskerville, 'Libre Baskerville', Georgia, 'Times New Roman', serif"
     fontSize: "2rem"
@@ -272,7 +267,7 @@ A quiet, near-monochrome blue-ink palette on warm white; all colour is carried b
 - **Warm White Linen** `ground` (#FCFAF5): the page on every surface, the field background, the browser theme colour. `--surface` is an alias of `--ground`: admin cards and the terms dialog sit on the same linen.
 - **Pale Linen Blue** `panel` (#E7EEF0): tinted regions. On the public site: the chef's note band, the selected service option, the inquiry confirmation, the preview notice, the closing block on `/terms`, the outline button hover. In the tools: draft pill, read-only link field, notes and terms blocks, dialog head and foot, table row hover, accepted-terms row.
 - **Deep Ink** `ink` (#263D49): all text; also the 1px frame of the menu sheet. 10.9:1 on ground, 9.7:1 on panel.
-- **Muted Ink** `ink-muted` (#566770): secondary text (captions, "(optional)", column headers, hints). 5.6:1 on ground, 5.0:1 on panel.
+- **Muted Ink** `ink-muted` (#566770): secondary text ("(optional)", column headers, hints). 5.6:1 on ground, 5.0:1 on panel.
 - **Field Border** `field-border` (#74868F): the edge of anything you can type in or choose; also the dashed inset of an empty photo frame. 3.6:1.
 - **Rule** has two values, each owned by a surface:
   - `rule-site` (#A7BAC6): the public site's fine rule. Set as `--rule` on `.site`, overriding the base value.
@@ -319,7 +314,6 @@ Public site (serif, weight 400):
 - **Dish** (clamp(1.1875rem, 1.1rem + 0.45vw, 1.375rem), 1.35, balanced): one dish per line, 0.8em between dishes.
 - **Body** (1.1875rem, 1.6, `text-wrap: pretty`): prose. Measures are capped per block (see Layout).
 - **Wordmark** (1.625rem, line-height 1, 0.005em; 1.5rem on phones).
-- **Caption** (italic, 1rem, 1.4, muted ink): under a photograph.
 - **Sign-off** (italic, 2rem, 1.2; 2.25rem in the chef's note): "Gaby".
 
 Interface (sans):
@@ -336,7 +330,7 @@ Serif inside the tools: admin wordmark 1.35rem, login wordmark 1.75rem, invoice 
 
 ### Named Rules
 
-**The Upright Rule.** Headings, menu titles, dishes and prose are upright Baskervville at weight 400. Italic appears only as a photo caption, Gaby's sign-off, and the "Flavors True to You" signature line (footer, invoice header, email header).
+**The Upright Rule.** Headings, menu titles, dishes and prose are upright Baskervville at weight 400. Italic appears only as Gaby's sign-off and the "Flavors True to You" signature line (footer, invoice header, email header).
 
 **The Two Voices Rule.** Serif is for reading; sans is for operating. Navigation, labels, controls, form text, status and all of admin are Source Sans 3. Do not set a control in serif or body prose on the public site in sans.
 
@@ -352,19 +346,21 @@ Serif inside the tools: admin wordmark 1.35rem, login wordmark 1.75rem, invoice 
 |---|---|---|
 | `min-width: 34rem` | site | service options go to two columns |
 | `max-width: 47.99rem` | site | phone masthead |
-| `min-width: 48rem` | site | note becomes two columns; photograph row goes from two across to four; Instagram grid 4-up |
-| `min-width: 60rem` | site | opening spread, menus, services and inquiry become two columns |
+| `min-width: 48rem` | site | note and menus become two columns; carousel plates go from the full width to clamp(17rem, 28vw, 26rem); Instagram grid 4-up |
+| `min-width: 60rem` | site | opening spread, services and inquiry become two columns |
 | `max-width: 640px` | base, tools | `.form-row` stacks; admin and invoice padding tightens; line-item rows reflow |
 
 **Masthead.** Sticky, on ground, with the woven stripe as its bottom edge. Desktop: wordmark absolutely centred, two links left and two right, 4rem bar. The links run in page order (Meet Gaby, Menus, Services, Inquire); "Inquire" is the one action and is drawn as a small azure outline button that fills on hover. Phones: the wordmark takes its own 3.5rem line and scrolls away (`top: -3.5rem`); the four links stay stuck in a 2.75rem bar. There is no menu button. `scroll-padding-top` equals the stuck bar exactly, because each section brings its own top padding; the inquiry form adds a 1.5rem `scroll-margin-top`, since service links land on the form itself (`#inquiry-form`) so the chosen option is on screen on a phone; smooth scrolling only under `prefers-reduced-motion: no-preference`.
 
 **Opening spread.** Source order is text, then photograph (that is the phone order). At 60rem and up it is a two-column grid on one gutter, `auto minmax(0, 1fr)`, vertically centred: the 4:5 plate takes the left page flush to the left edge and directly under the stripe, sized from the screen height (`clamp(24rem, calc((100svh - var(--masthead-bar) - var(--stripe) - 4.75rem) * 0.8), 46vw)`); the text block takes the right page, held to the gutter (`justify-self: start`) with left padding `clamp(2.5rem, 7vw, 8rem)`, max 44rem.
 
-**Section grids at 60rem and up.** Menus 7fr / 5fr (sheet, then two photographs stacked, which together run the height of the sheet). Services head and each service row 5fr / 7fr (title, then description). Inquiry 5fr / 7fr (sticky heading, then form). Column gaps are `clamp(2rem, 6vw, 6rem)` (menus: `clamp(3rem, 8vw, 7.5rem)`). The note is `minmax(0, 20rem) minmax(0, 1fr)` from 48rem, inside a 68rem container.
+**Menus.** Source order is heading, plate, sheet, ask; on phones that is the order shown, with the plate held to 15rem so "See sample menus" lands with the first menu on screen, and the section ends on the ask. From 48rem the grid is `minmax(0, 1fr) clamp(15rem, 28vw, 26rem)` (about 7:5 at full page width) with areas `head head / sheet plate / ask .`: the heading runs across the top, the plate and the sheet start on one line, and the plate's cell is the sheet's row, so its sticky 4:5 frame stops level with the sheet's bottom edge. Column gap `clamp(3rem, 8vw, 7.5rem)`, row gap 2.5rem.
+
+**Section grids at 60rem and up.** Services head and each service row 5fr / 7fr (title, then description). Inquiry 5fr / 7fr (sticky heading, then form). Column gaps are `clamp(2rem, 6vw, 6rem)`. The note is `minmax(0, 20rem) minmax(0, 1fr)` from 48rem, inside a 68rem container.
 
 **Measures.** Intro 31rem; note letter 35rem; menus and services intros 34rem; service description 38rem; inquiry intro 30rem; `/terms` column 46rem.
 
-**Section separation.** Sections are separated by space, by the panel band (the note), by a full-bleed row of photographs, or by one fine rule (above the inquiry). Not by boxes.
+**Section separation.** Sections are separated by space, by the panel band (the note), by the photograph carousel, or by one fine rule (above the inquiry). Not by boxes.
 
 **Forms.** Two-column `.form-row` with 1.25rem gap, stacking at 640px; groups are label above field with 0.4rem between. On the inquiry form every single-line control is 3rem tall.
 
@@ -404,7 +400,7 @@ Shared primitives (`.btn`, fields, `.link`, `.icon`, `.visually-hidden`) live in
 
 ### Buttons
 
-- **Shape:** 2px corner, 1px border, padding 0.8rem 1.6rem, sans 600 at 1rem. Small: 0.45rem 0.95rem at 0.9rem. The opening and submit buttons on the public site are enlarged to 0.95rem vertical padding at 1.0625rem.
+- **Shape:** 2px corner, 1px border, padding 0.8rem 1.6rem, sans 600 at 1rem. Small: 0.45rem 0.95rem at 0.9rem. The opening, menus and submit buttons on the public site are enlarged to 0.95rem vertical padding at 1.0625rem.
 - **Primary:** accent fill, on-accent text. Hover `accent-hover`, active `accent-active`.
 - **Outline:** transparent, accent text and border. Hover: panel fill, `accent-hover` text and border. Active: `accent-active` text.
 - **Danger:** transparent, danger text and border; hover `danger-bg`. For irreversible actions only (voiding an invoice).
@@ -441,15 +437,21 @@ Masthead: see Layout. Footer: the woven stripe, then the name line (sans 500) wi
 
 ### Menu sheet (signature)
 
-Three sample menus set as one printed sheet: a 1px ink frame, no fill, no radius, everything centred, padding `clamp(2.25rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3.5rem)`. Each menu is a Title followed by its dishes, one per line. Menus are separated by a 3rem-wide 1px ink rule with `clamp(2.25rem, 5vw, 3.25rem)` above and below. It is a ruled sheet, not a card: no shadow, no tint, no hover.
+Three sample menus set as one printed sheet: a 1px ink frame, no fill, no radius, everything centred, padding `clamp(2.25rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3.5rem)`. Each menu is a Title followed by its dishes, one per line. Menus are separated by a 3rem-wide 1px ink rule with `clamp(2.25rem, 5vw, 3.25rem)` above and below. It is a ruled sheet, not a card: no shadow, no tint, no hover. Titles and dishes are balanced. Below the sheet, on its centre line, "Plan a menu with me" is an enlarged outline button (the note's quiet link turned into the section's one action). With no menus in `SAMPLE_MENUS` the section and the "See sample menus" link are not rendered.
 
 ### Chef's note
 
-A full-width panel band. 4:5 portrait on the left (20rem column from 48rem; a 12rem plate above the letter when stacked, so the letter starts on the same screen), letter on the right: H2, Lead paragraphs, italic sign-off, then the "Plan a menu with me" link. The same link sits centred under the menu sheet.
+A full-width panel band. 4:5 portrait on the left (20rem column from 48rem; a 12rem plate above the letter when stacked, so the letter starts on the same screen), letter on the right: H2, Lead paragraphs, italic sign-off, then the "Plan a menu with me" link. Under the menu sheet the same words are a button.
 
 ### Services index
 
 A definition list, not cards. Each entry is a row between fine rules (`rule-site` top, plus a bottom rule on the last), 2rem vertical padding (2.5rem at 60rem and up): Entry-size title as a service link, description beside it.
+
+### Photograph carousel
+
+Between the menus and the services (`components/PhotoCarousel.tsx`). A horizontal strip of 4:5 plates with native scroll and `scroll-snap-type: x mandatory`. The strip runs the full width of the window, edge to edge, with no inset at either end. From 48rem the plate the screen cuts off shows there is more; on phones the arrows say it. Plates are the full width on phones, one photograph at a time, and clamp(17rem, 28vw, 26rem) from 48rem, with a gap of 0.375rem, or 0.5rem from 48rem. The scrollbar is hidden; the strip itself is focusable for arrow-key scrolling.
+
+Under the strip, centred: two 2.75rem square buttons (1px accent border, 2px corner, drawn `arrow-left` / `arrow-right` in accent). Hover is a panel fill with `accent-hover`. At either end the button goes quiet: `aria-disabled`, a `rule` border and muted ink, and it keeps focus. Each press steps one plate, smoothly unless reduced motion is set. The buttons render only when the strip overflows. It never moves on its own: no autoplay, no looping, no dots.
 
 ### Instagram section
 
@@ -464,14 +466,15 @@ Heading and a follow link on one baseline. With posts: a grid of square tiles, 2
 ### Photographs
 
 - **Real photographs only**: her food, her tables, her own headshot in natural colour. No stock, no generated images.
-- **Fixed slots** (`lib/photos.ts`): `cake`, `gaby`, `dish` and `dish-2` (beside the menus; the second shows from 60rem), and `row-1` to `row-4` for the row of four between the menus and the services. A slot is filled by a file of that name in `public/photos/`.
-- **Fixed crops:** 4:5 for every slot. The row is full-bleed with a 0.5rem gap (0.375rem on phones), four across from 48rem, two by two below it. Images fill the frame with `object-fit: cover`; each slot has a focus point (`object-position`), 50% 50% except `gaby` at 50% 25%.
-- **Empty frame:** until a file is supplied, the frame keeps its proportions and shows what belongs there (sans 0.9375rem) with the file path in mono (0.8125rem, muted ink), inside the dashed inset. It is announced as "Photograph to come: …".
-- **Caption:** italic serif, 1rem, muted ink, aligned to the gutter.
+- **Fixed slots** (`lib/photos.ts`): `opening` (the spread's plate and the link preview image), `gaby`, `dish` (not shown on phones, where the menus go straight from heading to sheet; beside the sheet from 48rem, where it keeps its 4:5 and sticks in view while the sheet scrolls past). A slot is filled by a file of that name in `public/photos/`.
+- **Carousel photographs** live in `public/photos/gallery/` and are listed, in order and with their alt text, in `GALLERY` in `lib/photos.ts`. An entry without its file is skipped; a file without an entry is not shown.
+- **Fixed crops:** 4:5 for every slot and every carousel plate. Images fill the frame with `object-fit: cover`; each slot has a focus point (`object-position`), 50% 50% except `gaby` at 50% 25%.
+- **Empty frame:** until a file is supplied, the frame keeps its proportions and shows what belongs there (sans 0.9375rem), inside the dashed inset. In development it also shows the file path in mono (0.8125rem, muted ink); production builds leave the path out. It is announced as "Photograph to come: …".
+- **No captions.** Photographs stand without a line of text under them; the alt text carries the description.
 
 ### Icons
 
-One drawn set, `components/Icon.tsx`: a 16px grid, a 1.5px stroke with round caps and joins, no fill, coloured by `currentColor`, sized 1em by `.icon`. Three glyphs exist: `arrow-left`, `close`, `external`. They are decorative; the control carries the label. In use they appear only in the tools.
+One drawn set, `components/Icon.tsx`: a 16px grid, a 1.5px stroke with round caps and joins, no fill, coloured by `currentColor`, sized 1em by `.icon`. Four glyphs exist: `arrow-left`, `arrow-right`, `close`, `external`. They are decorative; the control carries the label. On the public site they appear only in the carousel's two buttons; everything else is in the tools.
 
 The public site has two drawn marks outside that component: the service-link arrow (20 by 12 viewBox, stroke width 1.25, round caps) and the select chevron.
 
@@ -511,7 +514,7 @@ Column-header type (0.75rem, 600, 0.06em, uppercase), 1px border, 2px corner, pa
 - **Do** take every colour from a token in `app/base.css` (or `EMAIL` in mail). Add a token named for its job before adding a hex to a component.
 - **Do** use azure (`accent`) for buttons and links, with `accent-hover` and `accent-active` for their states.
 - **Do** set headings, menu titles, dishes and prose in upright Baskervville at weight 400, and navigation, labels, controls and all of admin in Source Sans 3.
-- **Do** keep italic to a photo caption, Gaby's sign-off and the "Flavors True to You" signature line.
+- **Do** keep italic to Gaby's sign-off and the "Flavors True to You" signature line.
 - **Do** use the 2px corner on every control, notice, pill and tool card.
 - **Do** separate with space first, then one 1px rule: `rule-site` on the public site, `rule` and `rule-soft` in the tools.
 - **Do** use the woven stripe exactly twice on a public page: under the masthead and above the footer.
