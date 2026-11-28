@@ -12,11 +12,14 @@ create table public.inquiries (
   name         text not null,
   email        text not null,
   phone        text,
-  service      text,
+  service      text,                             -- slug from lib/site-content.ts
+  location     text,                             -- city or neighborhood
   guests       text,
-  event_date   text,
-  message      text not null,
-  email_status text not null default 'pending', -- pending | sent | failed
+  event_date   text,                             -- party date, retreat start, or free text
+  end_date     text,                             -- retreat end
+  frequency    text,                             -- weekly cooking / meal prep
+  message      text,
+  email_status text not null default 'pending', -- pending | sent | failed | trapped (spam trap; not emailed)
   email_error  text
 );
 
@@ -162,3 +165,15 @@ create index sent_emails_invoice_idx on public.sent_emails (invoice_id, created_
 create index sent_emails_created_idx on public.sent_emails (created_at desc);
 
 alter table public.sent_emails enable row level security;
+
+-- ---------------------------------------------------------------------------
+-- Long-lived third-party tokens the server refreshes on its own (today:
+-- key = 'instagram'). Never exposed to the browser.
+-- ---------------------------------------------------------------------------
+create table public.integration_tokens (
+  key        text primary key,
+  value      text not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.integration_tokens enable row level security;

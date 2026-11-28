@@ -1,0 +1,746 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T15:31:52.540Z",
+  "title": "Design System: Tailored Taste",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Warm White Linen",
+        "canonical": "#FCFAF5",
+        "description": "The page on every surface; field background.",
+        "tonalRamp": [
+          "oklch(15% 0.004 89)",
+          "oklch(27% 0.005 89)",
+          "oklch(39% 0.006 89)",
+          "oklch(50% 0.007 89)",
+          "oklch(62% 0.007 89)",
+          "oklch(73% 0.006 89)",
+          "oklch(85% 0.005 89)",
+          "oklch(95% 0.004 89)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Pale Linen Blue",
+        "canonical": "#E7EEF0",
+        "description": "Tinted regions: the chef's note, a chosen option, a confirmation, tool notices.",
+        "tonalRamp": [
+          "oklch(15% 0.004 217)",
+          "oklch(27% 0.006 217)",
+          "oklch(39% 0.007 217)",
+          "oklch(50% 0.008 217)",
+          "oklch(62% 0.008 217)",
+          "oklch(73% 0.007 217)",
+          "oklch(85% 0.006 217)",
+          "oklch(95% 0.004 217)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Deep Ink",
+        "canonical": "#263D49",
+        "description": "All text; the menu sheet's 1px frame.",
+        "tonalRamp": [
+          "oklch(15% 0.019 232)",
+          "oklch(27% 0.027 232)",
+          "oklch(39% 0.033 232)",
+          "oklch(50% 0.035 232)",
+          "oklch(62% 0.035 232)",
+          "oklch(73% 0.032 232)",
+          "oklch(85% 0.026 232)",
+          "oklch(95% 0.019 232)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#566770",
+        "description": "Secondary text: captions, hints, column headers.",
+        "tonalRamp": [
+          "oklch(15% 0.013 231)",
+          "oklch(27% 0.019 231)",
+          "oklch(39% 0.023 231)",
+          "oklch(50% 0.025 231)",
+          "oklch(62% 0.025 231)",
+          "oklch(73% 0.023 231)",
+          "oklch(85% 0.018 231)",
+          "oklch(95% 0.013 231)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Muted Azure",
+        "canonical": "#35698D",
+        "description": "Buttons, links, selected and active states, the woven stripe.",
+        "tonalRamp": [
+          "oklch(15% 0.042 241)",
+          "oklch(27% 0.061 241)",
+          "oklch(39% 0.074 241)",
+          "oklch(50% 0.080 241)",
+          "oklch(62% 0.079 241)",
+          "oklch(73% 0.072 241)",
+          "oklch(85% 0.059 241)",
+          "oklch(95% 0.042 241)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Azure Hover",
+        "canonical": "#2C5876",
+        "description": "Hover step for accent.",
+        "tonalRamp": [
+          "oklch(15% 0.036 241)",
+          "oklch(27% 0.053 241)",
+          "oklch(39% 0.064 241)",
+          "oklch(50% 0.069 241)",
+          "oklch(62% 0.068 241)",
+          "oklch(73% 0.063 241)",
+          "oklch(85% 0.051 241)",
+          "oklch(95% 0.036 241)"
+        ]
+      },
+      "accent-active": {
+        "role": "primary",
+        "displayName": "Azure Pressed",
+        "canonical": "#234860",
+        "description": "Active step for accent.",
+        "tonalRamp": [
+          "oklch(15% 0.031 239)",
+          "oklch(27% 0.045 239)",
+          "oklch(39% 0.054 239)",
+          "oklch(50% 0.059 239)",
+          "oklch(62% 0.058 239)",
+          "oklch(73% 0.053 239)",
+          "oklch(85% 0.043 239)",
+          "oklch(95% 0.031 239)"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "On Accent",
+        "canonical": "#FCFAF5",
+        "description": "Text on an accent or success fill.",
+        "tonalRamp": [
+          "oklch(15% 0.004 89)",
+          "oklch(27% 0.005 89)",
+          "oklch(39% 0.006 89)",
+          "oklch(50% 0.007 89)",
+          "oklch(62% 0.007 89)",
+          "oklch(73% 0.006 89)",
+          "oklch(85% 0.005 89)",
+          "oklch(95% 0.004 89)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus",
+        "canonical": "#35698D",
+        "description": "The 2px focus ring.",
+        "tonalRamp": [
+          "oklch(15% 0.042 241)",
+          "oklch(27% 0.061 241)",
+          "oklch(39% 0.074 241)",
+          "oklch(50% 0.080 241)",
+          "oklch(62% 0.079 241)",
+          "oklch(73% 0.072 241)",
+          "oklch(85% 0.059 241)",
+          "oklch(95% 0.042 241)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule (tools and email)",
+        "canonical": "#C9D3D8",
+        "description": "Base --rule: admin, customer invoice, email.",
+        "tonalRamp": [
+          "oklch(15% 0.007 229)",
+          "oklch(27% 0.010 229)",
+          "oklch(39% 0.012 229)",
+          "oklch(50% 0.013 229)",
+          "oklch(62% 0.013 229)",
+          "oklch(73% 0.012 229)",
+          "oklch(85% 0.009 229)",
+          "oklch(95% 0.007 229)"
+        ]
+      },
+      "rule-site": {
+        "role": "neutral",
+        "displayName": "Rule (public site)",
+        "canonical": "#A7BAC6",
+        "description": "The public site fine rule; --rule as overridden on .site.",
+        "tonalRamp": [
+          "oklch(15% 0.014 235)",
+          "oklch(27% 0.021 235)",
+          "oklch(39% 0.025 235)",
+          "oklch(50% 0.027 235)",
+          "oklch(62% 0.027 235)",
+          "oklch(73% 0.024 235)",
+          "oklch(85% 0.020 235)",
+          "oklch(95% 0.014 235)"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Soft Rule",
+        "canonical": "#DDE3E6",
+        "description": "Table row separators in the tools and in email.",
+        "tonalRamp": [
+          "oklch(15% 0.004 229)",
+          "oklch(27% 0.006 229)",
+          "oklch(39% 0.007 229)",
+          "oklch(50% 0.008 229)",
+          "oklch(62% 0.008 229)",
+          "oklch(73% 0.007 229)",
+          "oklch(85% 0.006 229)",
+          "oklch(95% 0.004 229)"
+        ]
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Field Border",
+        "canonical": "#74868F",
+        "description": "The edge of anything you can type in or choose; dashed inset of an empty photo frame.",
+        "tonalRamp": [
+          "oklch(15% 0.013 229)",
+          "oklch(27% 0.019 229)",
+          "oklch(39% 0.023 229)",
+          "oklch(50% 0.025 229)",
+          "oklch(62% 0.025 229)",
+          "oklch(73% 0.023 229)",
+          "oklch(85% 0.018 229)",
+          "oklch(95% 0.013 229)"
+        ]
+      },
+      "frame": {
+        "role": "neutral",
+        "displayName": "Frame",
+        "canonical": "#DCE5E8",
+        "description": "Empty photo frame and Instagram tile backing; public site only.",
+        "tonalRamp": [
+          "oklch(15% 0.005 220)",
+          "oklch(27% 0.008 220)",
+          "oklch(39% 0.010 220)",
+          "oklch(50% 0.010 220)",
+          "oklch(62% 0.010 220)",
+          "oklch(73% 0.009 220)",
+          "oklch(85% 0.008 220)",
+          "oklch(95% 0.005 220)"
+        ]
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Danger",
+        "canonical": "#A4372D",
+        "description": "Errors, void, the danger button.",
+        "tonalRamp": [
+          "oklch(15% 0.076 29)",
+          "oklch(27% 0.111 29)",
+          "oklch(39% 0.135 29)",
+          "oklch(50% 0.145 29)",
+          "oklch(62% 0.144 29)",
+          "oklch(73% 0.132 29)",
+          "oklch(85% 0.106 29)",
+          "oklch(95% 0.076 29)"
+        ]
+      },
+      "danger-bg": {
+        "role": "status",
+        "displayName": "Danger Tint",
+        "canonical": "#F9ECE9",
+        "description": "Background of danger notices and pills.",
+        "tonalRamp": [
+          "oklch(15% 0.008 33)",
+          "oklch(27% 0.011 33)",
+          "oklch(39% 0.014 33)",
+          "oklch(50% 0.015 33)",
+          "oklch(62% 0.015 33)",
+          "oklch(73% 0.013 33)",
+          "oklch(85% 0.011 33)",
+          "oklch(95% 0.008 33)"
+        ]
+      },
+      "danger-border": {
+        "role": "status",
+        "displayName": "Danger Border",
+        "canonical": "#E3BDB7",
+        "description": "Border of danger notices and pills.",
+        "tonalRamp": [
+          "oklch(15% 0.023 29)",
+          "oklch(27% 0.034 29)",
+          "oklch(39% 0.041 29)",
+          "oklch(50% 0.044 29)",
+          "oklch(62% 0.044 29)",
+          "oklch(73% 0.040 29)",
+          "oklch(85% 0.033 29)",
+          "oklch(95% 0.023 29)"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Success",
+        "canonical": "#2C6650",
+        "description": "Paid, deposit paid, sent mail, payment confirmation.",
+        "tonalRamp": [
+          "oklch(15% 0.037 166)",
+          "oklch(27% 0.055 166)",
+          "oklch(39% 0.066 166)",
+          "oklch(50% 0.071 166)",
+          "oklch(62% 0.070 166)",
+          "oklch(73% 0.064 166)",
+          "oklch(85% 0.052 166)",
+          "oklch(95% 0.037 166)"
+        ]
+      },
+      "success-bg": {
+        "role": "status",
+        "displayName": "Success Tint",
+        "canonical": "#E6F0EA",
+        "description": "Background of success notices and pills.",
+        "tonalRamp": [
+          "oklch(15% 0.007 160)",
+          "oklch(27% 0.010 160)",
+          "oklch(39% 0.012 160)",
+          "oklch(50% 0.013 160)",
+          "oklch(62% 0.013 160)",
+          "oklch(73% 0.012 160)",
+          "oklch(85% 0.010 160)",
+          "oklch(95% 0.007 160)"
+        ]
+      },
+      "success-border": {
+        "role": "status",
+        "displayName": "Success Border",
+        "canonical": "#B5D0C2",
+        "description": "Border of success notices and pills.",
+        "tonalRamp": [
+          "oklch(15% 0.018 163)",
+          "oklch(27% 0.027 163)",
+          "oklch(39% 0.032 163)",
+          "oklch(50% 0.035 163)",
+          "oklch(62% 0.034 163)",
+          "oklch(73% 0.031 163)",
+          "oklch(85% 0.025 163)",
+          "oklch(95% 0.018 163)"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Warning",
+        "canonical": "#765711",
+        "description": "Sent-awaiting-payment pill and the admin banner.",
+        "tonalRamp": [
+          "oklch(15% 0.047 82)",
+          "oklch(27% 0.070 82)",
+          "oklch(39% 0.084 82)",
+          "oklch(50% 0.091 82)",
+          "oklch(62% 0.090 82)",
+          "oklch(73% 0.082 82)",
+          "oklch(85% 0.067 82)",
+          "oklch(95% 0.047 82)"
+        ]
+      },
+      "warning-bg": {
+        "role": "status",
+        "displayName": "Warning Tint",
+        "canonical": "#FAF3DF",
+        "description": "Background of warning notices and pills.",
+        "tonalRamp": [
+          "oklch(15% 0.014 91)",
+          "oklch(27% 0.021 91)",
+          "oklch(39% 0.025 91)",
+          "oklch(50% 0.027 91)",
+          "oklch(62% 0.027 91)",
+          "oklch(73% 0.025 91)",
+          "oklch(85% 0.020 91)",
+          "oklch(95% 0.014 91)"
+        ]
+      },
+      "warning-border": {
+        "role": "status",
+        "displayName": "Warning Border",
+        "canonical": "#E2D2A2",
+        "description": "Border of warning notices and pills.",
+        "tonalRamp": [
+          "oklch(15% 0.034 92)",
+          "oklch(27% 0.050 92)",
+          "oklch(39% 0.060 92)",
+          "oklch(50% 0.065 92)",
+          "oklch(62% 0.064 92)",
+          "oklch(73% 0.059 92)",
+          "oklch(85% 0.048 92)",
+          "oklch(95% 0.034 92)"
+        ]
+      },
+      "disabled-bg": {
+        "role": "neutral",
+        "displayName": "Disabled Fill",
+        "canonical": "#DCE4E8",
+        "description": "Disabled button fill and border.",
+        "tonalRamp": [
+          "oklch(15% 0.005 229)",
+          "oklch(27% 0.008 229)",
+          "oklch(39% 0.009 229)",
+          "oklch(50% 0.010 229)",
+          "oklch(62% 0.010 229)",
+          "oklch(73% 0.009 229)",
+          "oklch(85% 0.007 229)",
+          "oklch(95% 0.005 229)"
+        ]
+      },
+      "disabled-ink": {
+        "role": "neutral",
+        "displayName": "Disabled Ink",
+        "canonical": "#566770",
+        "description": "Disabled button text.",
+        "tonalRamp": [
+          "oklch(15% 0.013 231)",
+          "oklch(27% 0.019 231)",
+          "oklch(39% 0.023 231)",
+          "oklch(50% 0.025 231)",
+          "oklch(62% 0.025 231)",
+          "oklch(73% 0.023 231)",
+          "oklch(85% 0.018 231)",
+          "oklch(95% 0.013 231)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one H1 per page on the public site."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2 on the public site."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Menu occasion titles; the closing heading on /terms."
+      },
+      "entry": {
+        "displayName": "Entry",
+        "purpose": "Service titles in the services index."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Tailored Taste in the masthead; 1.5rem on phones."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The opening intro and the chef's note paragraphs."
+      },
+      "dish": {
+        "displayName": "Dish",
+        "purpose": "One dish per line on the menu sheet."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose on the public site."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "style": "italic",
+        "purpose": "Under a photograph, in muted ink. Italic."
+      },
+      "signoff": {
+        "displayName": "Sign-off",
+        "style": "italic",
+        "purpose": "Gaby signing her name; 2.25rem in the chef's note. Italic."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Masthead links; 0.9375rem on phones."
+      },
+      "support": {
+        "displayName": "Support",
+        "purpose": "Location line under the H1, the text link beside the main button, the follow link."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "All buttons; 0.9rem on the small button."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels and the fieldset legend."
+      },
+      "ui": {
+        "displayName": "UI body",
+        "purpose": "Admin, invoice and form text."
+      },
+      "tool-title": {
+        "displayName": "Tool title",
+        "purpose": "Admin page title."
+      },
+      "tool-heading": {
+        "displayName": "Tool heading",
+        "purpose": "Admin card heading."
+      },
+      "column-header": {
+        "displayName": "Column header",
+        "purpose": "Table headers and status pills in the tools. Uppercase, muted ink."
+      }
+    },
+    "shadows": [
+      {
+        "name": "selected-ring",
+        "value": "inset 0 0 0 1px var(--accent)",
+        "purpose": "Thickens the accent border of a chosen service option. A border treatment, not elevation."
+      },
+      {
+        "name": "dialog-lift",
+        "value": "0 18px 48px rgb(38 61 73 / 0.22)",
+        "purpose": "The service-terms dialog on the customer invoice page, over a rgb(38 61 73 / 0.55) backdrop with backdrop-filter: blur(2px). The only elevation in the system; removed in print."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing curve (--ease-out), used for every transition and for the opening spread."
+      },
+      {
+        "name": "state",
+        "value": "0.2s",
+        "purpose": "Colour, border and background transitions on buttons, links, fields and options."
+      },
+      {
+        "name": "settle",
+        "value": "tt-settle 0.9s; translateY(0.75rem) to none; delays 0s, 0.06s, 0.14s, 0.22s",
+        "purpose": "Opening spread text children rise into place on load. Starts visible; no opacity change."
+      },
+      {
+        "name": "unveil",
+        "value": "tt-unveil 1.2s; clip-path inset(0 0 10% 0) to inset(0)",
+        "purpose": "The opening photograph plate unclips its bottom tenth on load."
+      },
+      {
+        "name": "ease-in-place",
+        "value": "tt-ease-in-place 1.6s; scale(1.04) to none",
+        "purpose": "The opening photograph eases to rest inside its frame."
+      },
+      {
+        "name": "service-arrow",
+        "value": "0.3s; translateX(0.25rem)",
+        "purpose": "The service-link arrow moves right on hover."
+      },
+      {
+        "name": "tile-zoom",
+        "value": "0.6s; scale(1.03)",
+        "purpose": "Instagram tile image on hover."
+      },
+      {
+        "name": "switch",
+        "value": "0.18s",
+        "purpose": "The TBD switch in the admin line-item form."
+      },
+      {
+        "name": "spinner",
+        "value": "invoice-spin 0.7s linear infinite",
+        "purpose": "Checkout loading spinner on the customer invoice page."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation-duration: 0.01ms; animation-iteration-count: 1; transition-duration: 0.01ms; scroll-behavior: auto",
+        "purpose": "Applied to everything under prefers-reduced-motion: reduce. The spread animations and smooth scrolling are declared only under no-preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "options-two-up",
+        "value": "34rem",
+        "purpose": "min-width. Service options go to two columns."
+      },
+      {
+        "name": "phone-masthead",
+        "value": "47.99rem",
+        "purpose": "max-width. Wordmark takes its own line and scrolls away; the links stay stuck."
+      },
+      {
+        "name": "tablet",
+        "value": "48rem",
+        "purpose": "min-width. Note becomes two columns; photograph row goes from two across to four; Instagram grid 4-up."
+      },
+      {
+        "name": "spread",
+        "value": "60rem",
+        "purpose": "min-width. Opening spread, menus, services and inquiry become two columns."
+      },
+      {
+        "name": "tools-narrow",
+        "value": "640px",
+        "purpose": "max-width. Form rows stack; admin and invoice padding tightens; line-item rows reflow."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action: accent fill, on-accent text.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Plan a menu with me</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; padding: 0.8rem 1.6rem; font-family: var(--font-sans); font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: 0.01em; text-align: center; text-decoration: none; border: 1px solid transparent; border-radius: 2px; cursor: pointer; transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out); background: var(--accent); border-color: var(--accent); color: var(--on-accent); } .ds-btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); } .ds-btn-primary:active { background: var(--accent-active); border-color: var(--accent-active); } .ds-btn-primary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; } .ds-btn-primary:disabled { background: var(--disabled-bg); border-color: var(--disabled-bg); color: var(--disabled-ink); cursor: not-allowed; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action: transparent with accent text and border; panel fill on hover.",
+      "html": "<button class=\"ds-btn-outline\" type=\"button\">Ask me anything</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; padding: 0.8rem 1.6rem; font-family: var(--font-sans); font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: 0.01em; text-align: center; text-decoration: none; border: 1px solid transparent; border-radius: 2px; cursor: pointer; transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out); background: transparent; border-color: var(--accent); color: var(--accent); } .ds-btn-outline:hover { background: var(--panel); border-color: var(--accent-hover); color: var(--accent-hover); } .ds-btn-outline:active { color: var(--accent-active); } .ds-btn-outline:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Irreversible actions only (voiding an invoice). Shown at the small size used in admin.",
+      "html": "<button class=\"ds-btn-danger\" type=\"button\">Void Invoice</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; padding: 0.8rem 1.6rem; font-family: var(--font-sans); font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: 0.01em; text-align: center; text-decoration: none; border: 1px solid transparent; border-radius: 2px; cursor: pointer; transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out); padding: 0.45rem 0.95rem; font-size: 0.9rem; background: transparent; border-color: var(--danger); color: var(--danger); } .ds-btn-danger:hover { background: var(--danger-bg); } .ds-btn-danger:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Menu Sheet",
+      "kind": "custom",
+      "refersTo": "menu-sheet",
+      "description": "Sample menus set as one printed sheet: a 1px ink frame, centred, a short ink rule between menus. Not a card.",
+      "html": "<div class=\"ds-menu-sheet\"><section class=\"ds-menu\"><h3>Sunday supper</h3><ul><li>Arroz con pollo a la chorrera</li><li>Avocado salad with lime and red onion</li><li>Passion fruit tres leches</li></ul></section><section class=\"ds-menu\"><h3>Lunches for the week</h3><ul><li>Miso-honey salmon with spicy cucumbers</li><li>Pistachio pesto chicken with blistered tomatoes</li></ul></section></div>",
+      "css": ".ds-menu-sheet { padding: clamp(2.25rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3.5rem); border: 1px solid var(--ink); text-align: center; font-family: var(--font-serif); color: var(--ink); background: var(--ground); } .ds-menu + .ds-menu { margin-top: clamp(2.25rem, 5vw, 3.25rem); } .ds-menu + .ds-menu::before { content: \"\"; display: block; width: 3rem; margin: 0 auto clamp(2.25rem, 5vw, 3.25rem); border-top: 1px solid var(--ink); } .ds-menu h3 { margin: 0; font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.125rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.005em; } .ds-menu ul { margin: 1.25rem 0 0; padding: 0; list-style: none; } .ds-menu li { font-size: clamp(1.1875rem, 1.1rem + 0.45vw, 1.375rem); line-height: 1.35; text-wrap: balance; } .ds-menu li + li { margin-top: 0.8em; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Visible label above a ruled field. Ink border on hover; 2px focus ring with an accent border.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-field-location\">City or neighborhood<span class=\"ds-field-optional\"> (optional)</span></label><input class=\"ds-input\" id=\"ds-field-location\" type=\"text\"></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 0.4rem; font-family: var(--font-sans); } .ds-field-label { font-size: 0.9375rem; font-weight: 600; line-height: 1.3; color: var(--ink); } .ds-field-optional { font-weight: 400; color: var(--ink-muted); } .ds-input { width: 100%; height: 3rem; padding: 0.7rem 0.85rem; font-family: var(--font-sans); font-size: 1rem; line-height: 1.4; color: var(--ink); background: var(--ground); border: 1px solid var(--field-border); border-radius: 2px; caret-color: var(--accent); appearance: none; transition: border-color 0.2s var(--ease-out); } .ds-input:hover { border-color: var(--ink); } .ds-input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--accent); }"
+    },
+    {
+      "name": "Service Option",
+      "kind": "custom",
+      "refersTo": "service-option",
+      "description": "A radio group set as bordered rows. Selected: accent border, panel fill, inset accent ring. One focus ring around the whole row.",
+      "html": "<div class=\"ds-options\"><label class=\"ds-option\"><input type=\"radio\" name=\"ds-service\" checked><span>Retreat chef</span></label><label class=\"ds-option\"><input type=\"radio\" name=\"ds-service\"><span>Still deciding</span></label></div>",
+      "css": ".ds-options { display: grid; gap: 0.5rem 1.25rem; font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; color: var(--ink); } .ds-option { display: flex; align-items: center; gap: 0.65rem; min-height: 2.875rem; padding: 0.6rem 0.85rem; border: 1px solid var(--field-border); border-radius: 2px; cursor: pointer; transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out); } .ds-option:hover { border-color: var(--ink); } .ds-option:has(input:checked) { border-color: var(--accent); background: var(--panel); box-shadow: inset 0 0 0 1px var(--accent); } .ds-option:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; } .ds-option input { width: 1.1rem; height: 1.1rem; margin: 0; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; } .ds-option input:focus-visible { outline: none; }"
+    },
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Phone arrangement: wordmark on its own line, four links beneath, the woven stripe as the bottom edge. On desktop the wordmark is centred with two links either side.",
+      "html": "<header class=\"ds-masthead\"><div class=\"ds-masthead-inner\"><a class=\"ds-wordmark\" href=\"#\">Tailored Taste</a><nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#\">Menus</a><a href=\"#\">Services</a><a href=\"#\">Meet Gaby</a><a href=\"#\">Inquire</a></nav></div><div class=\"ds-woven-stripe\" aria-hidden=\"true\"></div></header>",
+      "css": ".ds-masthead { background: var(--ground); } .ds-masthead-inner { display: flex; flex-direction: column; align-items: center; padding: 0 0.75rem; } .ds-wordmark { display: flex; align-items: flex-end; height: 3.5rem; padding-bottom: 0.5rem; font-family: var(--font-serif); font-size: 1.5rem; line-height: 1; letter-spacing: 0.005em; white-space: nowrap; color: var(--ink); text-decoration: none; } .ds-nav { display: flex; justify-content: center; align-items: center; gap: clamp(1rem, 5vw, 1.75rem); height: 2.75rem; } .ds-nav a { display: inline-block; padding: 0.75rem 0; font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 500; line-height: 1.25; color: var(--ink); text-decoration: none; transition: color 0.2s var(--ease-out); } .ds-nav a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; } .ds-nav a:focus-visible, .ds-wordmark:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; } .ds-woven-stripe { height: 7px; background: linear-gradient(var(--accent), var(--accent)) top / 100% 1px no-repeat, linear-gradient(var(--accent), var(--accent)) bottom / 100% 1px no-repeat, repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 6px) center / 100% 3px no-repeat; }"
+    },
+    {
+      "name": "Service Row",
+      "kind": "custom",
+      "refersTo": "service-link",
+      "description": "One entry in the services index: a row between fine rules, the title a link with a drawn accent arrow that carries the service into the inquiry form.",
+      "html": "<div class=\"ds-service\"><div class=\"ds-service-title\"><a class=\"ds-service-link\" href=\"#\">Retreat <span class=\"ds-nowrap\">chef<svg class=\"ds-service-arrow\" viewBox=\"0 0 20 12\" width=\"20\" height=\"12\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M0 6h18M13 1l5 5-5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></a></div><p class=\"ds-service-body\">Send me the itinerary and a head count. I’ll plan meals around your sessions, from a welcome supper served family-style to coffee and breakfast before everyone heads home.</p></div>",
+      "css": ".ds-service { display: grid; gap: 0.75rem; padding: 2rem 0; border-top: 1px solid #A7BAC6; border-bottom: 1px solid #A7BAC6; font-family: var(--font-serif); color: var(--ink); } .ds-service-title { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); line-height: 1.2; } .ds-service-link { color: var(--ink); text-decoration: none; transition: color 0.2s var(--ease-out); } .ds-nowrap { white-space: nowrap; } .ds-service-arrow { display: inline-block; margin-left: 0.5em; color: var(--accent); vertical-align: 0.12em; transition: transform 0.3s var(--ease-out); } .ds-service-link:hover, .ds-service-link:focus-visible { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-service-link:hover .ds-service-arrow { transform: translateX(0.25rem); } .ds-service-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; } .ds-service-body { margin: 0; max-width: 38rem; font-size: 1.1875rem; line-height: 1.6; text-wrap: pretty; } @media (prefers-reduced-motion: reduce) { .ds-service-link, .ds-service-arrow { transition-duration: 0.01ms; } }"
+    },
+    {
+      "name": "Status Pills",
+      "kind": "chip",
+      "refersTo": "status-pill-draft",
+      "description": "Invoice status in the tools. Paid is the one filled pill.",
+      "html": "<div class=\"ds-pills\"><span class=\"ds-pill ds-pill-draft\">Draft</span><span class=\"ds-pill ds-pill-sent\">Sent</span><span class=\"ds-pill ds-pill-deposit\">Deposit Paid</span><span class=\"ds-pill ds-pill-paid\">Paid</span><span class=\"ds-pill ds-pill-void\">Void</span></div>",
+      "css": ".ds-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; font-family: var(--font-sans); } .ds-pill { display: inline-block; font-size: 0.75rem; font-weight: 600; line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.2rem 0.55rem; border: 1px solid; border-radius: 2px; white-space: nowrap; } .ds-pill-draft { color: var(--ink-muted); border-color: var(--rule); background: var(--panel); } .ds-pill-sent { color: var(--warning); border-color: var(--warning-border); background: var(--warning-bg); } .ds-pill-deposit { color: var(--success); border-color: var(--success-border); background: var(--success-bg); } .ds-pill-paid { color: var(--on-accent); border-color: var(--success); background: var(--success); } .ds-pill-void { color: var(--danger); border-color: var(--danger-border); background: var(--danger-bg); }"
+    },
+    {
+      "name": "Empty Photo Frame",
+      "kind": "custom",
+      "refersTo": "photo-frame-empty",
+      "description": "A photograph slot before its file is supplied: the slot keeps its 4:5 crop and says what belongs there.",
+      "html": "<div class=\"ds-photo-frame\" role=\"img\" aria-label=\"Photograph to come\"><p class=\"ds-photo-note\"><span>The white cake with pomegranate and thyme</span><span class=\"ds-photo-file\">public/photos/cake.jpg</span></p></div>",
+      "css": ".ds-photo-frame { position: relative; overflow: hidden; display: grid; place-items: center; padding: 1.5rem; aspect-ratio: 4 / 5; background: #DCE5E8; } .ds-photo-frame::before { content: \"\"; position: absolute; inset: 0.75rem; border: 1px dashed var(--field-border); pointer-events: none; } .ds-photo-note { display: grid; gap: 0.35rem; max-width: 18rem; margin: 0; text-align: center; font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.4; color: var(--ink); } .ds-photo-file { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-muted); overflow-wrap: anywhere; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Cookbook Opened on the Table",
+    "overview": "The public site is a book spread followed by its pages: a photograph plate, an invitation in the cook's voice, and menus set as a printed menu sheet. Type is a book serif on warm white linen, the only colour you can press is one muted azure, and detail is limited to a fine 1px rule and a narrow woven stripe.\n\nThe system has three renditions that share one set of tokens:\n\n- Public site (`/`, `/terms`; wrapper class `.site`): serif-led, generous, no cards, no shadows.\n- Working tools (admin, and the customer invoice page at `/invoice/[token]`): Source Sans 3 throughout, ruled cards, tables, status pills. Serif appears only for the wordmark, the tagline, and the invoice and terms headings.\n- Email (`lib/email.ts`): the same palette as six-digit hex literals with system font stacks.",
+    "keyCharacteristics": [
+      "Four brand colours: ground, panel, ink, accent. Status colours are functional and sit outside those four.",
+      "Baskervville upright for reading; Source Sans 3 for anything you operate.",
+      "One corner (2px), one line weight (1px), one stripe used twice.",
+      "Flat. Depth comes from the panel tint and from rules, never from shadow on content.",
+      "Photographs are real, in fixed slots and fixed crops; an unfilled slot shows a labelled empty frame.",
+      "One authored motion moment (the opening spread settles). Nothing is triggered by scroll."
+    ],
+    "rules": [
+      {
+        "name": "The Pressable Azure Rule",
+        "body": "Azure belongs to interaction: buttons, links, the selected or active state, the focus ring, and the interface's own marks (text selection, caret, the loading spinner). Quiet controls may rest in ink or muted ink (masthead links, service titles, option rows, tabs). Apart from the woven stripe, azure never colours static content: no azure headings, prose, rules or fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brand Four Rule",
+        "body": "Brand colour is ground, panel, ink and accent only. Red, green and amber exist solely as status signals and never as brand colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Selected-Is-Panel Rule",
+        "body": "A chosen option is shown with the panel tint and an accent border, not with a success colour. Ticked is a selected state, not a success state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Upright Rule",
+        "body": "Headings, menu titles, dishes and prose are upright Baskervville at weight 400. Italic appears only as a photo caption, Gaby's sign-off, and the \"Flavors True to You\" signature line (footer, invoice header, email header).",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Serif is for reading; sans is for operating. Navigation, labels, controls, form text, status and all of admin are Source Sans 3. Do not set a control in serif or body prose on the public site in sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Sans Italic Rule",
+        "body": "No italic face is loaded for Source Sans 3. Never apply `font-style: italic` to sans text; the browser would synthesise it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Nothing on the public site casts a shadow. Elevation is reserved for a modal dialog in the working tools.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two Hems Rule",
+        "body": "The woven stripe appears exactly twice per public page: under the masthead and above the footer. It is not a divider and is never used between sections or in the tools.",
+        "section": "shapes"
+      },
+      {
+        "name": "The One Rule Rule",
+        "body": "A separator is a single 1px line. No double rules, no thick bars, no coloured side stripes.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do take every colour from a token in `app/base.css` (or `EMAIL` in mail). Add a token named for its job before adding a hex to a component.",
+      "Do use azure (`accent`) for buttons and links, with `accent-hover` and `accent-active` for their states.",
+      "Do set headings, menu titles, dishes and prose in upright Baskervville at weight 400, and navigation, labels, controls and all of admin in Source Sans 3.",
+      "Do keep italic to a photo caption, Gaby's sign-off and the \"Flavors True to You\" signature line.",
+      "Do use the 2px corner on every control, notice, pill and tool card.",
+      "Do separate with space first, then one 1px rule: `rule-site` on the public site, `rule` and `rule-soft` in the tools.",
+      "Do use the woven stripe exactly twice on a public page: under the masthead and above the footer.",
+      "Do show a chosen option with the panel tint and an accent border.",
+      "Do keep a visible label above every field and a visible 2px focus ring on every focusable element.",
+      "Do draw new icons in `components/Icon.tsx` on the 16px grid with a 1.5px round stroke and `currentColor`.",
+      "Do put photographs in a named slot with its fixed crop (4:5), and leave the labelled empty frame in place until the real file is supplied.",
+      "Do start any load animation from an already-visible state and declare it under `prefers-reduced-motion: no-preference`.",
+      "Do keep one H1 per page, with supporting lines below the heading they support."
+    ],
+    "donts": [
+      "Don't put a small label above a heading (an eyebrow or kicker). Table column headers and data labels in the tools are not eyebrows.",
+      "Don't bring back the previous identity: no burgundy or green as brand colour, and no script face. Red and green appear only as the functional `danger` and `success` status colours.",
+      "Don't use gradient text or blended gradient fills. The woven stripe's hard-stop gradients draw flat lines and are the only gradients in the system.",
+      "Don't use a text character as an icon (×, +, →, ✓). Use a drawn icon.",
+      "Don't put cards or shadows on public content. Cards belong to the tools; the only shadow is the terms dialog.",
+      "Don't use the woven stripe as a section divider, or anywhere in the tools or email.",
+      "Don't set serif in bold, and don't italicise sans (no sans italic is loaded).",
+      "Don't use status colours for brand emphasis, or azure on static content other than the woven stripe.",
+      "Don't add scroll-triggered reveals, parallax or a second authored animation.",
+      "Don't fade content in from invisible.",
+      "Don't use stock or generated photographs, or change a slot's crop to suit one image.",
+      "Don't round anything beyond 2px on the public site."
+    ]
+  }
+}

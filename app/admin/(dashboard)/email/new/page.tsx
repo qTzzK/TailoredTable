@@ -4,6 +4,7 @@ import ComposeEmailForm from '@/components/admin/ComposeEmailForm';
 import { getInvoiceById } from '@/lib/invoices';
 import { mailFromDomain } from '@/lib/outbound-mail';
 import { isAdminSession } from '@/lib/session';
+import Icon from '@/components/Icon';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,11 +26,11 @@ export default async function ComposeEmailPage({
         <h1 className="admin-title">Compose Email</h1>
         {invoice ? (
           <Link href={`/admin/invoices/${invoice.id}`} className="admin-tab">
-            ← Invoice #{invoice.invoice_number}
+            <Icon name="arrow-left" /> Invoice #{invoice.invoice_number}
           </Link>
         ) : (
           <Link href="/admin" className="admin-tab">
-            ← All invoices
+            <Icon name="arrow-left" /> All invoices
           </Link>
         )}
       </div>

@@ -76,7 +76,7 @@ export default function InvoiceActions({ invoiceId, status, invoiceUrl, customer
         {!isFinal && (
           <button
             type="button"
-            className="btn btn-green btn-sm"
+            className="btn btn-outline btn-sm"
             disabled={busy !== null}
             onClick={() =>
               post('mark-paid', 'Mark this invoice as fully paid? Use this for cash, Zelle, or other offline payments.')
@@ -88,7 +88,7 @@ export default function InvoiceActions({ invoiceId, status, invoiceUrl, customer
         {!isFinal && (
           <button
             type="button"
-            className="btn btn-outline btn-sm"
+            className="btn btn-danger btn-sm"
             disabled={busy !== null}
             onClick={() => post('void', 'Void this invoice? The payment link will stop working. This cannot be undone.')}
           >

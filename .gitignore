@@ -16,3 +16,6 @@ out/
 .expo/
 *.tsbuildinfo
 next-env.d.ts
+
+# impeccable review captures (regenerated on demand)
+.impeccable/review/

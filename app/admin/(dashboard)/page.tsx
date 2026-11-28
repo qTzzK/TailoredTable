@@ -48,19 +48,18 @@ export default async function AdminDashboard({
         <h1 className="admin-title">{TAB_TITLES[activeTab.key] ?? 'Invoices'}</h1>
       </div>
 
-      {/* Deliberately a div: styles.css pins bare <nav> elements to the top
-          of the viewport for the marketing site's navigation bar. */}
-      <div className="admin-tabs">
+      <nav className="admin-tabs" aria-label="Invoices">
         {TABS.map(t => (
           <Link
             key={t.key}
             href={t.key === 'active' ? '/admin' : `/admin?tab=${t.key}`}
             className={t.key === activeTab.key ? 'admin-tab active' : 'admin-tab'}
+            aria-current={t.key === activeTab.key ? 'page' : undefined}
           >
             {t.label}
           </Link>
         ))}
-      </div>
+      </nav>
 
       {activeTab.key === 'payments' ? (
         <PaymentsPanel />
@@ -88,7 +87,7 @@ async function EmailsPanel() {
       {emails.length === 0 ? (
         <p className="admin-empty">
           No emails composed yet.{' '}
-          <Link href="/admin/email/new" style={{ color: 'var(--burgundy)' }}>
+          <Link href="/admin/email/new" className="link">
             Write one
           </Link>
           .
@@ -115,7 +114,7 @@ async function InvoicePanel({ tabKey, label }: { tabKey: string; label: string }
           {tabKey === 'active' && (
             <>
               {' '}
-              <Link href="/admin/invoices/new" style={{ color: 'var(--burgundy)' }}>
+              <Link href="/admin/invoices/new" className="link">
                 Create your first invoice
               </Link>
               .
@@ -153,7 +152,7 @@ async function PaymentsPanel() {
         <p className="admin-empty">No payments received yet.</p>
       ) : (
         <>
-          <div className="admin-total-row" style={{ marginBottom: '1rem' }}>
+          <div className="admin-total-row admin-table-summary">
             <span>
               {payments.length} payment{payments.length === 1 ? '' : 's'} received
               {offlineCount > 0 && ` · ${stripeCount} via Stripe, ${offlineCount} offline`}

@@ -1,0 +1,31 @@
+---
+version: 1
+slug: "app-site-page-tsx"
+primary_target: "app/(site)/page.tsx"
+related_targets: []
+---
+
+# Homepage
+
+Scope: the public homepage at `/`, a single scrolling page. Mode: Persuade.
+
+Audience and job: someone in Miami or South Florida deciding whether to ask Gaby to cook for them, mostly on a phone, arriving from Instagram or a referral. Action: send an inquiry. Proof: her own dishes set as menus, her own words, her photographs, her recent Instagram posts. Constraints: copy is supplied and final; menus are examples; no client names; 24–48 hour reply window; palette and faces pinned by the client.
+
+## Direction contract
+
+THESIS: A cookbook opened on the table. The page is a book spread followed by its pages: a photograph you could eat from, an invitation in the cook's voice, and menus set as a printed menu sheet. It refuses the private-chef template of a full-bleed dark hero, a row of three service cards, and a testimonial band.
+
+OWN-WORLD: Warm white linen ground, deep ink text, one muted azure for anything you can press. Pale linen blue belongs to the chef's note; elsewhere it appears only as a quiet state surface (a chosen option, a confirmation). Baskervville upright for headings, menu titles, dishes and prose; Source Sans 3 for navigation, labels and controls. Near-square 2px corners. Detail is one fine ink-blue rule, plus a narrow woven azure stripe used exactly twice, under the masthead and above the footer, like the two hems of a tea towel. No cards, no icons beyond a drawn arrow, no shadows on content.
+
+STORY: The visitor sees the cake, reads "Let me make you dinner", and understands a real person is offering to cook. The note tells them how she works and who she has cooked for. The menus let them taste the range. The services show which arrangement fits. Recent posts show the work is current. Then they tell her what they have in mind.
+
+FIRST VIEWPORT: A slim masthead with the wordmark centred and two links either side. Below it a two-page spread on one gutter: left page the cake photograph as a 4:5 portrait plate running from the stripe to the left edge, sized from the height of the screen, italic caption beneath; right page the headline at display size, the intro paragraph (which carries "private chef in Miami", so there is no separate location line), the azure "Plan a menu with me" button and a text link to the sample menus. On a phone: masthead, then headline, intro and button, then the photograph.
+
+FORM: Cookbook spread. The client's brief pinned the palette, the faces, the opening composition and every line of copy, so no direction round was run and no roll was made. seed: none (direction pinned by the brief; the roll was skipped). Signature interaction: choosing a service anywhere on the page carries into the inquiry form, and the timing question rewrites itself for that service while keeping what was already typed. Motion: one settle-in on the opening spread from an already-visible state; nothing scroll-triggered.
+
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+## Unresolved
+
+- Photographs are Gaby's own, cropped from the set she supplied (slots in `public/photos/README.md`). Only the cake is captioned; captions for the others need her words.
+- Instagram feed needs the account token before it shows posts. Until then the "Lately, in my kitchen" section is not rendered; the footer carries the profile link.

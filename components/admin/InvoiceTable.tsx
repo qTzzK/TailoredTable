@@ -46,11 +46,11 @@ export default function InvoiceTable({ invoices }: { invoices: Invoice[] }) {
             <td>
               {inv.customer_name}
               <br />
-              <span style={{ color: 'var(--warm-gray)', fontSize: '0.9rem' }}>{inv.customer_email}</span>
+              <span className="admin-cell-sub">{inv.customer_email}</span>
             </td>
             <td>
               {formatCents(inv.total_cents, inv.currency)}
-              {hasUnpricedItems(inv) && <span style={{ color: 'var(--warm-gray)' }}> + TBD</span>}
+              {hasUnpricedItems(inv) && <span className="text-muted"> + TBD</span>}
             </td>
             <td>{inv.amount_paid_cents > 0 ? formatCents(inv.amount_paid_cents, inv.currency) : '—'}</td>
             <td>{inv.deposit_cents ? formatCents(inv.deposit_cents, inv.currency) : '—'}</td>

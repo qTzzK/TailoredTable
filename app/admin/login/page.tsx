@@ -39,7 +39,7 @@ export default function AdminLoginPage() {
           <span className="admin-login-name">Tailored Taste</span>
           <span className="admin-login-tag">Admin</span>
         </div>
-        <form onSubmit={handleSubmit}>
+        <form className="admin-login-form" onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="password">Password</label>
             <input
@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
             />
           </div>
           {error && <p className="admin-error">{error}</p>}
-          <button type="submit" className="btn btn-primary" disabled={busy} style={{ width: '100%' }}>
+          <button type="submit" className="btn btn-primary" disabled={busy}>
             {busy ? 'Signing in…' : 'Sign In'}
           </button>
         </form>

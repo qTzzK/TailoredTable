@@ -1,0 +1,275 @@
+/* ==================================================================
+   BASE: tokens, reset and the primitives every surface shares
+   (public site, admin, customer invoice). Loaded first from the root
+   layout. Tokens are named for the job they do, never for a hue.
+   ================================================================== */
+
+:root {
+  /* Grounds */
+  --ground: #FCFAF5;        /* warm white linen: the page */
+  --panel: #E7EEF0;         /* pale linen blue: tinted regions */
+  --surface: var(--ground); /* cards and dialogs sit on the same linen */
+
+  /* Ink */
+  --ink: #263D49;           /* 10.9:1 on ground, 9.7:1 on panel */
+  --ink-muted: #566770;     /* 5.6:1 on ground, 5.0:1 on panel */
+
+  /* Accent: buttons and links */
+  --accent: #35698D;        /* 5.7:1 on ground, 5.0:1 on panel */
+  --accent-hover: #2C5876;
+  --accent-active: #234860;
+  --on-accent: #FCFAF5;
+  --focus: #35698D;
+
+  /* Lines */
+  --rule: #C9D3D8;          /* decorative hairline */
+  --rule-soft: #DDE3E6;     /* table row separators */
+  --field-border: #74868F;  /* 3.6:1: the edge of something you can type in */
+
+  /* Status: functional colours, deliberately outside the brand four */
+  --danger: #A4372D;
+  --danger-bg: #F9ECE9;
+  --danger-border: #E3BDB7;
+  --success: #2C6650;
+  --success-bg: #E6F0EA;
+  --success-border: #B5D0C2;
+  --warning: #765711;
+  --warning-bg: #FAF3DF;
+  --warning-border: #E2D2A2;
+
+  --disabled-bg: #DCE4E8;
+  --disabled-ink: #566770;
+
+  /* Type. The --font-baskervville / --font-source-sans variables are set on
+     <html> by next/font in app/layout.tsx. */
+  --font-serif: var(--font-baskervville), Baskerville, 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-source-sans), system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  accent-color: var(--accent);
+}
+
+/* ============ RESET ============ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--rule) var(--ground);
+}
+
+img { max-width: 100%; display: block; }
+
+body {
+  background-color: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Form controls do not inherit type or colour on their own. */
+button, input, select, textarea { font: inherit; color: inherit; }
+
+::selection { background: var(--accent); color: var(--on-accent); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ============ BUTTONS ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.8rem 1.6rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-primary:active { background: var(--accent-active); border-color: var(--accent-active); }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-outline:hover { background: var(--panel); border-color: var(--accent-hover); color: var(--accent-hover); }
+.btn-outline:active { color: var(--accent-active); }
+
+/* Irreversible actions (voiding an invoice). */
+.btn-danger {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn-danger:hover { background: var(--danger-bg); }
+
+.btn-sm {
+  padding: 0.45rem 0.95rem;
+  font-size: 0.9rem;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  background: var(--disabled-bg);
+  border-color: var(--disabled-bg);
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+/* ============ FORMS ============ */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-group:last-of-type { margin-bottom: 0; }
+
+/* Inside a row the row owns the spacing; otherwise the two would stack. */
+.form-row > .form-group { margin-bottom: 0; }
+
+.form-group > label,
+.field-label {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+/* Zero specificity, so any class can restyle a field without a fight. */
+:where(input:not([type='checkbox'], [type='radio'], [type='file'], [type='hidden']), select, textarea) {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--ground);
+  border: 1px solid var(--field-border);
+  border-radius: 2px;
+  caret-color: var(--accent);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+:where(input, textarea)::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+:where(input:not([type='checkbox'], [type='radio'], [type='file'], [type='hidden']), select, textarea):hover {
+  border-color: var(--ink);
+}
+
+:where(input:not([type='checkbox'], [type='radio'], [type='file'], [type='hidden']), select, textarea):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+:where(textarea) {
+  resize: vertical;
+  min-height: 130px;
+}
+
+/* The native arrow is removed with `appearance`, so every select gets a
+   drawn chevron (data: is allowed by the CSP img-src). */
+:where(select) {
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23263D49' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.95rem center;
+  background-size: 12px 8px;
+}
+
+:where(input[type='checkbox'], input[type='radio']) {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ============ ICONS ============ */
+/* Drawn by components/Icon.tsx; sized by the text they sit in. */
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+}
+
+/* ============ UTILITIES ============ */
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.link:hover { color: var(--accent-hover); }
+
+.text-muted { color: var(--ink-muted); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { RenderedTerms } from '@/lib/terms';
+import Icon from '@/components/Icon';
 
 /**
  * The service terms, compact. The full wording is what gets archived into
@@ -41,7 +42,8 @@ export default function InvoiceTerms({ terms }: { terms: RenderedTerms }) {
         ))}
       </ul>
 
-      <button type="button" className="invoice-terms-open" onClick={() => setOpen(true)}>
+      {/* invoice-terms-open is only a print hook; the button is styled by .btn. */}
+      <button type="button" className="btn btn-outline btn-sm invoice-terms-open" onClick={() => setOpen(true)}>
         Read the full terms
       </button>
 
@@ -68,7 +70,7 @@ export default function InvoiceTerms({ terms }: { terms: RenderedTerms }) {
               aria-label="Close the service terms"
               onClick={() => setOpen(false)}
             >
-              ×
+              <Icon name="close" />
             </button>
           </div>
 

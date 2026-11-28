@@ -1,0 +1,915 @@
+/* ==================================================================
+   PUBLIC SITE: masthead, homepage, /terms, footer.
+   Every rule is scoped under .site (set in app/(site)/layout.tsx) so
+   nothing here can reach the admin or invoice pages. Tokens and shared
+   primitives (.btn, form fields, .link) come from app/base.css.
+   ================================================================== */
+
+.site {
+  --page: 76rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --section: clamp(4.5rem, 9vw, 8.5rem);
+  --masthead-bar: 4rem;       /* the part of the masthead that stays stuck */
+  --stripe: 7px;
+  --frame: #DCE5E8;           /* an empty photo frame, legible on ground and panel */
+  --rule: #A7BAC6;            /* the fine ink-blue rule; deeper here than in the admin */
+
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* Anchors land flush under the stuck bar: every section brings its own top
+   padding, so nothing of the section above shows through. */
+html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.site) { scroll-behavior: smooth; }
+}
+
+.site h1,
+.site h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.site h1 {
+  font-size: clamp(2.75rem, 1.55rem + 4.9vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.site h2 {
+  font-size: clamp(2rem, 1.45rem + 2.2vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.site p,
+.site dd { text-wrap: pretty; }
+
+.site .nowrap { white-space: nowrap; }
+
+/* The one italic voice on the page: a caption, or Gaby signing her name. */
+.site .signoff {
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.site .skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: 0.5rem;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: 2px;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.site .skip-link:focus { transform: none; }
+
+/* A narrow woven hem. It appears exactly twice: under the masthead and
+   above the footer. */
+.site .woven-stripe {
+  height: var(--stripe);
+  background:
+    linear-gradient(var(--accent), var(--accent)) top / 100% 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 6px) center / 100% 3px no-repeat;
+}
+
+/* ============ MASTHEAD ============ */
+.site-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--ground);
+}
+
+.site-masthead-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--masthead-bar);
+  padding: 0 var(--gutter);
+}
+
+.site-wordmark {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-serif);
+  font-size: 1.625rem;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.site-nav-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  list-style: none;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 0.75rem 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-out);
+}
+
+.site-nav a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+/* "Inquire" is the one action in the bar, so it is drawn as a small outline
+   button: azure, like everything else that asks for a press. */
+.site-nav a.site-nav-action {
+  padding: 0.4375rem 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+
+.site-nav a.site-nav-action:hover {
+  color: var(--on-accent);
+  background: var(--accent);
+  text-decoration: none;
+}
+
+/* Phones: the wordmark gets its own line and scrolls away; the four links
+   stay stuck. No menu button: four short words fit. */
+@media (max-width: 47.99rem) {
+  .site { --masthead-bar: 2.75rem; }
+  html:has(.site) { scroll-padding-top: calc(2.75rem + 7px); }
+
+  .site-masthead { top: -3.5rem; }
+
+  .site-masthead-inner {
+    flex-direction: column;
+    height: auto;
+    padding: 0 0.75rem;
+  }
+
+  .site-wordmark {
+    position: static;
+    transform: none;
+    display: flex;
+    align-items: flex-end;
+    height: 3.5rem;
+    padding-bottom: 0.5rem;
+    font-size: 1.5rem;
+  }
+
+  .site-nav {
+    justify-content: center;
+    gap: clamp(1rem, 5vw, 1.75rem);
+    height: var(--masthead-bar);
+    align-items: center;
+  }
+
+  .site-nav-list { gap: clamp(1rem, 5vw, 1.75rem); }
+
+  .site-nav a { font-size: 0.9375rem; }
+
+  .site-nav a.site-nav-action { padding: 0.3125rem 0.75rem; }
+}
+
+/* ============ PHOTOGRAPHS ============ */
+.site .photo-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--frame);
+  aspect-ratio: 4 / 5;
+}
+
+.site .photo-frame img { object-fit: cover; }
+
+/* Until a photograph is supplied its frame says what belongs there. */
+.site .photo-frame-empty {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.site .photo-frame-empty::before {
+  content: '';
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px dashed var(--field-border);
+  pointer-events: none;
+}
+
+.site .photo-frame-note {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 18rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.site .photo-frame-file {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ============ OPENING SPREAD ============ */
+.site .spread-text {
+  padding: clamp(2.75rem, 9vw, 4rem) var(--gutter) clamp(2.5rem, 8vw, 3.5rem);
+}
+
+.site .spread-intro {
+  margin-top: 2.25rem;
+  max-width: 31rem;
+  font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.3125rem);
+  line-height: 1.6;
+}
+
+.site .spread-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem 1.75rem;
+  margin-top: 2.25rem;
+}
+
+.site .spread-actions .btn { padding: 0.95rem 1.75rem; font-size: 1.0625rem; }
+
+.site .spread-actions .link {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.site .spread-plate { padding-bottom: 1.25rem; }
+
+.site .spread-plate figcaption {
+  padding: 0.75rem var(--gutter) 0;
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 60rem) {
+  /* Two pages on one gutter. The photograph keeps the proportions of a
+     portrait page (4:5) and is sized from the height of the screen, so the
+     whole plate, its caption and the invitation sit in the first view. */
+  .site .spread {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .site .spread-plate {
+    grid-column: 1;
+    grid-row: 1;
+    /* Held to the stripe, however long the text page runs. */
+    align-self: start;
+  }
+
+  .site .spread-plate .photo-frame {
+    width: clamp(24rem, calc((100svh - var(--masthead-bar) - var(--stripe) - 4.75rem) * 0.8), 46vw);
+  }
+
+  .site .spread-text {
+    grid-column: 2;
+    grid-row: 1;
+    /* Held to the gutter, so the two pages read as one spread at any width. */
+    justify-self: start;
+    max-width: 44rem;
+    padding: 3rem var(--gutter) 4rem clamp(2.5rem, 7vw, 8rem);
+  }
+}
+
+/* One authored moment: the spread settles as the page opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .site .spread-text > * {
+    animation: tt-settle 0.9s var(--ease-out) both;
+  }
+
+  .site .spread-text > :nth-child(2) { animation-delay: 0.08s; }
+  .site .spread-text > :nth-child(3) { animation-delay: 0.18s; }
+
+  .site .spread-plate .photo-frame {
+    animation: tt-unveil 1.2s var(--ease-out) both;
+  }
+
+  .site .spread-plate .photo-frame img {
+    animation: tt-ease-in-place 1.6s var(--ease-out) both;
+  }
+}
+
+@keyframes tt-settle {
+  from { transform: translateY(0.75rem); }
+  to { transform: none; }
+}
+
+@keyframes tt-unveil {
+  from { clip-path: inset(0 0 10% 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes tt-ease-in-place {
+  from { transform: scale(1.04); }
+  to { transform: none; }
+}
+
+/* The ask, repeated after the note and under the menus. */
+.site .section-ask,
+.site .note-letter .section-ask {
+  margin-top: 1.75rem;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Under the menu sheet it sits on the sheet's own centre line. */
+.site .menus .section-ask { text-align: center; }
+
+/* ============ A NOTE FROM GABY ============ */
+.site .note { background: var(--panel); }
+
+.site .note-inner {
+  display: grid;
+  gap: 2.25rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: var(--section) var(--gutter);
+}
+
+/* On a phone the portrait is a small plate above the letter, so the letter
+   starts on the same screen. */
+.site .note-portrait { width: 100%; max-width: 12rem; }
+
+.site .note-letter { max-width: 35rem; }
+
+.site .note-letter h2 { margin-bottom: 1.5rem; }
+
+.site .note-letter p {
+  font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.3125rem);
+}
+
+.site .note-letter p + p { margin-top: 1.1em; }
+
+.site .note-letter .signoff { margin-top: 1.75rem; font-size: 2.25rem; }
+
+@media (min-width: 48rem) {
+  .site .note-inner {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2.5rem, 7vw, 6.5rem);
+  }
+
+  .site .note-portrait { max-width: none; }
+
+  /* The heading's cap line meets the top edge of the portrait. */
+  .site .note-letter { padding-top: 0.25rem; }
+}
+
+/* ============ MENUS ============ */
+.site .menus-inner {
+  display: grid;
+  gap: 3rem;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: var(--section) var(--gutter);
+}
+
+.site .menus-head { max-width: 34rem; }
+
+/* Beside the menu sheet: one plate, and from 60rem a second under it, so the
+   two together run the height of the sheet. */
+.site .menus-plate { display: grid; gap: 0.5rem; }
+.site .menus-plate > :nth-child(2) { display: none; }
+
+.site .menus-sample {
+  margin-top: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+/* The menus are set the way a menu is printed: one sheet inside a fine
+   rule, everything centred, a title for each occasion, each dish on its own
+   line and a short rule between menus. */
+.site .menus-card {
+  margin-top: 2.5rem;
+  padding: clamp(2.25rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3.5rem);
+  border: 1px solid var(--ink);
+  text-align: center;
+}
+
+.site .menu + .menu {
+  margin-top: clamp(2.25rem, 5vw, 3.25rem);
+}
+
+.site .menu + .menu::before {
+  content: '';
+  display: block;
+  width: 3rem;
+  margin: 0 auto clamp(2.25rem, 5vw, 3.25rem);
+  border-top: 1px solid var(--ink);
+}
+
+.site .menu h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.125rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+
+.site .menu ul {
+  margin-top: 1.25rem;
+  list-style: none;
+}
+
+/* Each dish on its own line, with room between courses. */
+.site .menu li {
+  font-size: clamp(1.1875rem, 1.1rem + 0.45vw, 1.375rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.site .menu li + li { margin-top: 0.8em; }
+
+@media (min-width: 60rem) {
+  .site .menus-inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+    gap: clamp(3rem, 8vw, 7.5rem);
+  }
+
+  /* The two plates share the height of the menu sheet, ending level with its
+     bottom edge (the link under the sheet is the margin here). Neither may
+     grow narrower than 2:3, so on a narrow desktop they stop short instead. */
+  .site .menus-plate {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: calc(1.75rem + 1.4875rem);
+    container-type: inline-size;
+  }
+
+  .site .menus-plate > .photo-frame {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: 150cqw;
+    aspect-ratio: auto;
+  }
+
+  .site .menus-plate > :nth-child(2) { display: block; }
+}
+
+/* A row of portrait plates, edge to edge, between the menus and the
+   services. Two by two on a phone, four across from 48rem. */
+.site .plates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+
+@media (min-width: 48rem) {
+  .site .plates { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+}
+
+/* ============ SERVICES ============ */
+.site .services-inner {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: var(--section) var(--gutter);
+}
+
+.site .services-head p {
+  margin-top: 1.1rem;
+  max-width: 34rem;
+  color: var(--ink-muted);
+}
+
+.site .services-list { margin-top: clamp(2.5rem, 5vw, 4rem); }
+
+.site .service {
+  display: grid;
+  gap: 0.75rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.site .service:last-child { border-bottom: 1px solid var(--rule); }
+
+.site .service dt {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  line-height: 1.2;
+}
+
+.site .service dd { max-width: 38rem; }
+
+.site .service-link {
+  display: inline;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-out);
+}
+
+.site .service-link-arrow {
+  display: inline-block;
+  margin-left: 0.5em;
+  color: var(--accent);
+  vertical-align: 0.12em;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.site .service-link:hover,
+.site .service-link:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.site .service-link:hover .service-link-arrow { transform: translateX(0.25rem); }
+
+@media (min-width: 60rem) {
+  .site .services-head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: end;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .site .services-head p { margin-top: 0; padding-bottom: 0.35rem; }
+
+  .site .service {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: baseline;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding: 2.5rem 0;
+  }
+}
+
+/* ============ LATELY, IN MY KITCHEN ============ */
+.site .lately-inner {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--section);
+}
+
+.site .lately-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.site .lately-head .link {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.site .lately-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+  list-style: none;
+}
+
+.site .lately-grid a { display: block; overflow: hidden; background: var(--frame); }
+
+.site .lately-grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.site .lately-grid a:hover img { transform: scale(1.03); }
+
+@media (min-width: 48rem) {
+  .site .lately-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+}
+
+/* ============ INQUIRY ============ */
+.site .inquire { border-top: 1px solid var(--rule); }
+
+/* Straight after the services the last service's own rule already closes
+   the list; a second line under it would read as a mistake. */
+.site .services + .inquire { border-top: 0; scroll-margin-top: 3rem; }
+.site .services + .inquire .inquire-inner { padding-top: 0; }
+
+.site .inquire-inner {
+  display: grid;
+  gap: 2.5rem;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: var(--section) var(--gutter);
+}
+
+.site .inquire-head p { margin-top: 1.1rem; max-width: 30rem; }
+
+.site .inquire-head .inquire-terms {
+  margin-top: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Once the inquiry is sent the instructions have done their job. */
+.site .inquire-inner:has(.inquiry-success) .inquire-intro { display: none; }
+
+@media (min-width: 60rem) {
+  .site .inquire-inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .site .inquire-head {
+    position: sticky;
+    top: calc(var(--masthead-bar) + var(--stripe) + 2rem);
+  }
+}
+
+.site .inquiry-form {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  /* Service links land here, with a little air under the stuck bar. */
+  scroll-margin-top: 1.5rem;
+}
+
+.site .inquiry-form > .form-group:last-of-type { margin-bottom: 1.25rem; }
+
+/* Date pickers render taller than text fields; give every control one height. */
+.site .inquiry-form :where(input:not([type='radio']), select) { height: 3rem; }
+
+.site .field-optional { font-weight: 400; color: var(--ink-muted); }
+
+.site .inquiry-services {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.site .inquiry-services legend { margin-bottom: 0.5rem; padding: 0; }
+
+.site .inquiry-service-options {
+  display: grid;
+  gap: 0.5rem 1.25rem;
+}
+
+@media (min-width: 34rem) {
+  .site .inquiry-service-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.site .inquiry-service-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.875rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--field-border);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+
+.site .inquiry-service-option:hover { border-color: var(--ink); }
+
+.site .inquiry-service-option:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.site .inquiry-service-option:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.site .inquiry-service-option input:focus-visible { outline: none; }
+
+.site .inquiry-form [aria-invalid='true']:not(fieldset) { border-color: var(--danger); }
+
+.site .field-error {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--danger);
+}
+
+.site .inquiry-services .field-error { margin-top: 0.5rem; }
+
+.site .inquiry-error {
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1rem;
+  color: var(--danger);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: 2px;
+}
+
+.site .inquiry-error a { color: inherit; text-underline-offset: 0.18em; }
+
+.site .inquiry-preview {
+  margin-bottom: 1.75rem;
+  padding: 0.85rem 1rem;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.site .inquiry-submit { margin-top: 0.5rem; }
+
+.site .inquiry-submit .btn { padding: 0.95rem 2rem; font-size: 1.0625rem; }
+
+.site .inquiry-next {
+  margin-top: 0.9rem;
+  max-width: 26rem;
+  color: var(--ink-muted);
+}
+
+.site .inquiry-success {
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  background: var(--panel);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  line-height: 1.45;
+}
+
+.site .inquiry-success:focus-visible { outline-offset: 4px; }
+
+.site .inquiry-success .signoff { margin-top: 1.25rem; }
+
+/* ============ FOOTER ============ */
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 2.5rem var(--gutter) 3rem;
+}
+
+.site-footer-name {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.site-footer-signature {
+  margin-top: 0.2rem;
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.site-footer-links {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.site-footer-links a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.site-footer-links a:hover { color: var(--accent-hover); }
+
+/* ============ /terms ============ */
+.site .terms {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter) var(--section);
+}
+
+.site .terms-head p {
+  margin-top: 1.25rem;
+  font-size: 1.3125rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.site .terms-page {
+  max-width: none;
+  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.site .terms-intro {
+  margin: 0;
+  padding: 2rem 0;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: var(--ink);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site .terms-list { margin: 2.5rem 0 0; }
+
+.site .terms-clause { margin-bottom: 2.25rem; }
+
+.site .terms-clause dt {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.site .terms-clause dd {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.site .terms-closing {
+  margin: 2.5rem 0 0;
+  padding-top: 2rem;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: var(--ink);
+  border-top: 1px solid var(--rule);
+}
+
+.site .terms-meta {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+.site .terms-ask {
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding: clamp(2rem, 5vw, 3rem);
+  background: var(--panel);
+}
+
+.site .terms-ask h2 { font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.125rem); }
+
+.site .terms-ask p { margin-top: 0.75rem; }
+
+.site .terms-ask .btn { margin-top: 1.75rem; }

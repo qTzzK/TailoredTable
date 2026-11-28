@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { formatCents } from '@/lib/money';
 import { TERMS_VERSION } from '@/lib/terms';
+import Icon from '@/components/Icon';
 
 interface ItemDraft {
   description: string;
@@ -224,7 +225,7 @@ export default function InvoiceForm() {
                 )
               }
             >
-              ×
+              <Icon name="close" />
             </button>
           </div>
         ))}
@@ -253,15 +254,30 @@ export default function InvoiceForm() {
       <div className="admin-card">
         <h2>Deposit, Service Date &amp; Due Date</h2>
         <div className="form-group">
-          <label>Deposit</label>
-          <div className="deposit-toggle" style={{ marginBottom: '0.6rem' }}>
-            <button type="button" className={depositMode === 'none' ? 'active' : ''} onClick={() => setDepositMode('none')}>
+          <span className="field-label" id="deposit_label">Deposit</span>
+          <div className="deposit-toggle" role="group" aria-labelledby="deposit_label">
+            <button
+              type="button"
+              className={depositMode === 'none' ? 'active' : ''}
+              aria-pressed={depositMode === 'none'}
+              onClick={() => setDepositMode('none')}
+            >
               None
             </button>
-            <button type="button" className={depositMode === 'dollar' ? 'active' : ''} onClick={() => setDepositMode('dollar')}>
+            <button
+              type="button"
+              className={depositMode === 'dollar' ? 'active' : ''}
+              aria-pressed={depositMode === 'dollar'}
+              onClick={() => setDepositMode('dollar')}
+            >
               $ Amount
             </button>
-            <button type="button" className={depositMode === 'percent' ? 'active' : ''} onClick={() => setDepositMode('percent')}>
+            <button
+              type="button"
+              className={depositMode === 'percent' ? 'active' : ''}
+              aria-pressed={depositMode === 'percent'}
+              onClick={() => setDepositMode('percent')}
+            >
               % of priced subtotal
             </button>
           </div>
@@ -342,7 +358,7 @@ export default function InvoiceForm() {
         <p className="admin-note" style={{ marginTop: '1.25rem' }}>
           Service terms (v{TERMS_VERSION}) are attached to every invoice automatically, with this invoice&apos;s
           dates and amounts filled in. The customer must tick a box accepting them before the Pay button unlocks.{' '}
-          <a href="/terms" target="_blank" rel="noopener" style={{ color: 'var(--burgundy)' }}>
+          <a href="/terms" target="_blank" rel="noopener" className="link">
             Preview the terms
           </a>
         </p>

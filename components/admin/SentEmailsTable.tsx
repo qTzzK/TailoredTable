@@ -33,30 +33,37 @@ export default function SentEmailsTable({
 }) {
   return (
     <div className="admin-table-scroll">
-      <table className="admin-table">
+      <table className="admin-table mail-table">
         <thead>
           <tr>
             <th>Sent</th>
             <th>From</th>
             <th>To</th>
             <th>Subject</th>
-            <th>Attachments</th>
             {showInvoice && <th>Invoice</th>}
-            <th>Status</th>
           </tr>
         </thead>
         <tbody>
           {emails.map(e => (
             <tr key={e.id}>
-              <td>{fmtDateTime(e.created_at)}</td>
+              <td>
+                {fmtDateTime(e.created_at)}
+                <span
+                  className={`invoice-item-note ${e.status === 'failed' ? 'mail-status-failed' : e.status === 'sent' ? 'mail-status-sent' : ''}`}
+                >
+                  {statusText(e)}
+                </span>
+              </td>
               <td>{e.from_address}</td>
-              <td style={{ whiteSpace: 'normal' }}>
+              <td>
                 {e.to_addresses.join(', ')}
                 {e.cc_addresses.length > 0 && <span className="invoice-item-note">cc {e.cc_addresses.join(', ')}</span>}
               </td>
-              <td style={{ whiteSpace: 'normal' }}>{e.subject}</td>
-              <td style={{ whiteSpace: 'normal' }}>
-                {e.attachments.length === 0 ? '—' : e.attachments.map(a => a.filename).join(', ')}
+              <td className="mail-subject">
+                {e.subject}
+                {e.attachments.length > 0 && (
+                  <span className="invoice-item-note">Attached: {e.attachments.map(a => a.filename).join(', ')}</span>
+                )}
               </td>
               {showInvoice && (
                 <td>
@@ -69,9 +76,6 @@ export default function SentEmailsTable({
                   )}
                 </td>
               )}
-              <td className={e.status === 'failed' ? 'mail-status-failed' : e.status === 'sent' ? 'mail-status-sent' : ''}>
-                {statusText(e)}
-              </td>
             </tr>
           ))}
         </tbody>

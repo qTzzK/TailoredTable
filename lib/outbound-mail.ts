@@ -1,5 +1,5 @@
 import 'server-only';
-import { escapeHtml } from './email';
+import { EMAIL, escapeHtml } from './email';
 import type { EmailAttachment } from './email';
 import { ALLOWED_ATTACHMENTS, MAIL_LIMITS, attachmentExtension } from './mail-limits';
 import type { SentEmailAttachment } from './types';
@@ -133,5 +133,5 @@ export function plainToHtml(text: string): string {
     .split(/\n{2,}/)
     .map(p => `<p style="margin:0 0 1em;">${escapeHtml(p).replace(/\n/g, '<br />')}</p>`)
     .join('');
-  return `<div style="font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.6;color:#2C2C2C;max-width:640px;">${paragraphs}</div>`;
+  return `<div style="font-family:${EMAIL.serif};font-size:16px;line-height:1.6;color:${EMAIL.ink};max-width:640px;">${paragraphs}</div>`;
 }

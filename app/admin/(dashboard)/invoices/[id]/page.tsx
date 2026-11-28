@@ -13,6 +13,7 @@ import { stripeDashboardBase } from '@/lib/stripe-dashboard';
 import { balanceDueDate } from '@/lib/terms';
 import { hasUnpricedItems, lineAmountCents } from '@/lib/types';
 import type { Payment, SentEmail, TermsAcceptance } from '@/lib/types';
+import Icon from '@/components/Icon';
 
 export const dynamic = 'force-dynamic';
 
@@ -69,7 +70,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
           </span>
         </h1>
         <Link href="/admin" className="admin-tab">
-          ← All invoices
+          <Icon name="arrow-left" /> All invoices
         </Link>
       </div>
 
@@ -214,9 +215,9 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
       <div className="admin-card">
         <h2>Emails Sent</h2>
         {sentEmails.length === 0 ? (
-          <p className="admin-empty" style={{ padding: '1rem 0' }}>
+          <p className="admin-empty">
             No emails composed for this customer yet.{' '}
-            <Link href={`/admin/email/new?invoice=${invoice.id}`} style={{ color: 'var(--burgundy)' }}>
+            <Link href={`/admin/email/new?invoice=${invoice.id}`} className="link">
               Send one
             </Link>
             .
@@ -233,7 +234,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
       <div className="admin-card">
         <h2>Payments</h2>
         {payments.length === 0 ? (
-          <p className="admin-empty" style={{ padding: '1rem 0' }}>No payments yet.</p>
+          <p className="admin-empty">No payments yet.</p>
         ) : (
           <div className="admin-table-scroll">
             <table className="admin-table">
@@ -267,7 +268,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
       <div className="admin-card">
         <h2>Terms Acceptance</h2>
         {acceptances.length === 0 ? (
-          <p className="admin-empty" style={{ padding: '1rem 0' }}>
+          <p className="admin-empty">
             Not accepted yet — the customer accepts when they start a payment.
           </p>
         ) : (

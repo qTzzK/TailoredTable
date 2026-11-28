@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { formatCents } from '@/lib/money';
 import type { Payment } from '@/lib/types';
+import Icon from '@/components/Icon';
 
 /** A payment row with its parent invoice embedded by PostgREST. */
 export interface PaymentWithInvoice extends Payment {
@@ -49,7 +50,7 @@ export function StripeCell({ payment, stripeBase }: { payment: Payment; stripeBa
         target="_blank"
         rel="noopener noreferrer"
       >
-        Verify in Stripe ↗
+        Verify in Stripe <Icon name="external" />
       </a>
     );
   }
@@ -94,9 +95,7 @@ export default function PaymentsTable({
               {p.invoices && (
                 <>
                   <br />
-                  <span style={{ color: 'var(--warm-gray)', fontSize: '0.9rem' }}>
-                    {p.invoices.customer_email}
-                  </span>
+                  <span className="admin-cell-sub">{p.invoices.customer_email}</span>
                 </>
               )}
             </td>

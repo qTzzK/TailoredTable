@@ -19,44 +19,35 @@ export default function TermsPage() {
   const terms = genericTerms();
 
   return (
-    <>
-      <section className="page-hero">
-        <span className="script">Everything Up Front</span>
+    <article className="terms">
+      <header className="terms-head">
         <h1>Service Terms</h1>
-        <div className="ornament" style={{ margin: '1.25rem auto' }}>
-          <div className="ornament-diamond"></div>
-        </div>
         <p>No fine print games — here is exactly how bookings, payments, and cancellations work.</p>
-      </section>
+      </header>
 
-      <section className="section" style={{ background: 'var(--cream)' }}>
-        <div className="container">
-          <div className="terms-page" data-animate>
-            <p className="terms-intro">{terms.intro}</p>
-            <dl className="terms-list">
-              {terms.clauses.map(clause => (
-                <div className="terms-clause" key={clause.id}>
-                  <dt>{clause.title}</dt>
-                  <dd>{clause.body}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="terms-closing">{terms.closing}</p>
-            <p className="terms-meta">
-              Version {TERMS_VERSION} · Last updated {longDate(TERMS_VERSION)}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <div className="cta-section">
-        <span className="cta-script">Still Have Questions?</span>
-        <h2>Just Ask</h2>
-        <p>I would much rather talk it through than have you wondering.</p>
-        <Link href="/contact" className="btn btn-outline-green">
-          Ask Me Anything
-        </Link>
+      <div className="terms-page">
+        <p className="terms-intro">{terms.intro}</p>
+        <dl className="terms-list">
+          {terms.clauses.map(clause => (
+            <div className="terms-clause" key={clause.id}>
+              <dt>{clause.title}</dt>
+              <dd>{clause.body}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="terms-closing">{terms.closing}</p>
+        <p className="terms-meta">
+          Version {TERMS_VERSION} · Last updated {longDate(TERMS_VERSION)}
+        </p>
       </div>
-    </>
+
+      <footer className="terms-ask">
+        <h2>Still have questions? Just ask.</h2>
+        <p>I would much rather talk it through than have you wondering.</p>
+        <Link href="/#inquire" className="btn btn-outline">
+          Ask me anything
+        </Link>
+      </footer>
+    </article>
   );
 }

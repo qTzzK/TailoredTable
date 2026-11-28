@@ -3,6 +3,7 @@
 import { loadStripe, type StripeEmbeddedCheckout } from '@stripe/stripe-js';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Icon from '@/components/Icon';
 
 export interface PayOption {
   type: 'deposit' | 'full' | 'balance';
@@ -240,10 +241,12 @@ export default function InvoicePayment({
     setSelected(null);
   }
 
+  const hasDeposit = options.some(option => option.type === 'deposit');
+
   if (paidJustNow) {
     return (
       <div className="invoice-status-note success">
-        ✦ &nbsp;Payment received — thank you! A receipt is on its way to your email.
+        Payment received — thank you! A receipt is on its way to your email.
       </div>
     );
   }
@@ -275,7 +278,12 @@ export default function InvoicePayment({
               <button
                 key={option.type}
                 type="button"
-                className={option.type === 'deposit' ? 'btn btn-green' : 'btn btn-primary'}
+                // The deposit is the primary action whenever it is offered;
+                // "pay in full" steps back to an outline only beside it. A
+                // lone full or balance button stays primary.
+                className={
+                  option.type !== 'deposit' && hasDeposit ? 'btn btn-outline' : 'btn btn-primary'
+                }
                 disabled={!accepted}
                 onClick={() => startCheckout(option)}
                 // Reaching for the button is the earliest honest signal of
@@ -327,7 +335,7 @@ export default function InvoicePayment({
         </>
       )}
       {error && (
-        <p className="invoice-status-note muted" role="alert">
+        <p className="invoice-status-note error" role="alert">
           {error}
         </p>
       )}
@@ -340,7 +348,7 @@ export default function InvoicePayment({
       <div className="invoice-checkout-mount" ref={mountRef} />
       {selected && !starting && options.length > 1 && (
         <button type="button" className="invoice-change-amount" onClick={changeAmount}>
-          ← Choose a different amount
+          <Icon name="arrow-left" /> Choose a different amount
         </button>
       )}
     </div>

@@ -1,22 +1,37 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import InquiryForm from '@/components/InquiryForm';
+import Photo from '@/components/Photo';
+import ServiceLink from '@/components/ServiceLink';
+import { getInstagramPosts } from '@/lib/instagram';
+import { photoSrc } from '@/lib/photos';
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, SAMPLE_MENUS, SERVICES } from '@/lib/site-content';
+
+// Re-rendered hourly so the Instagram feed stays current.
+export const revalidate = 3600;
+
+const TITLE = 'Miami Private Chef, Retreat Chef & Catering | Tailored Taste';
+const DESCRIPTION =
+  'Gaby Mendez is a Cuban-American private chef in Miami. Weekly cooking at home, specialized meal prep, retreats, and dinner parties across South Florida.';
+const URL = 'https://www.mytailoredtaste.com/';
+
+const cakePhoto = photoSrc('cake');
 
 export const metadata: Metadata = {
-  title: 'Private Chef & Meal Prep in Miami, FL | Tailored Taste',
-  description:
-    'Personalized weekly meal prep, private chef dinners, and small-event catering across Miami-Dade & Broward. Restaurant-quality meals, made for you.',
-  alternates: { canonical: 'https://www.mytailoredtaste.com/' },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: URL },
   robots: { index: true, follow: true, 'max-image-preview': 'large' },
   openGraph: {
-    title: 'Private Chef & Meal Prep in Miami, FL | Tailored Taste',
-    description:
-      'Personalized weekly meal prep, private chef dinners, and small-event catering across Miami-Dade & Broward Counties.',
-    url: 'https://www.mytailoredtaste.com/',
+    title: TITLE,
+    description: DESCRIPTION,
+    url: URL,
+    ...(cakePhoto ? { images: [{ url: cakePhoto, alt: 'Cake with pomegranate and thyme' }] } : {}),
   },
   twitter: {
-    title: 'Private Chef & Meal Prep in Miami, FL | Tailored Taste',
-    description:
-      'Personalized weekly meal prep, private chef dinners, and small-event catering across Miami-Dade & Broward Counties.',
+    card: cakePhoto ? 'summary_large_image' : 'summary',
+    title: TITLE,
+    description: DESCRIPTION,
   },
 };
 
@@ -25,154 +40,244 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Caterer',
-      '@id': 'https://www.mytailoredtaste.com/#business',
+      '@id': `${URL}#business`,
       name: 'Tailored Taste',
       slogan: 'Flavors True to You',
-      description:
-        'Personalized weekly meal prep, private chef experiences, and small-event catering serving Miami-Dade and Broward Counties, Florida.',
-      url: 'https://www.mytailoredtaste.com/',
-      priceRange: '$$-$$$',
+      description: DESCRIPTION,
+      url: URL,
+      founder: { '@type': 'Person', name: 'Gabriela Mendez', alternateName: 'Gaby Mendez', jobTitle: 'Private chef' },
       address: { '@type': 'PostalAddress', addressLocality: 'Miami', addressRegion: 'FL', addressCountry: 'US' },
       geo: { '@type': 'GeoCoordinates', latitude: 25.7617, longitude: -80.1918 },
       areaServed: [
-        { '@type': 'AdministrativeArea', name: 'Miami-Dade County' },
-        { '@type': 'AdministrativeArea', name: 'Broward County' },
         { '@type': 'City', name: 'Miami' },
-        { '@type': 'City', name: 'Miami Beach' },
-        { '@type': 'City', name: 'Coral Gables' },
-        { '@type': 'City', name: 'Fort Lauderdale' },
-        { '@type': 'City', name: 'Hollywood' },
+        { '@type': 'AdministrativeArea', name: 'South Florida' },
       ],
-      sameAs: ['https://www.instagram.com/miaprivatechef'],
+      sameAs: [INSTAGRAM_URL],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Tailored Taste Services',
-        itemListElement: [
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Weekly Meal Prep', description: 'Customized weekly meals prepared fresh—in-home or delivered—portioned and labeled, with dietary accommodations.' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Private Chef Experience', description: 'Intimate multi-course dinners designed, prepared, and plated in your home for 2–10 guests.' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Events & Gatherings', description: 'Custom-catered dinner parties and celebrations, including setup, service, and cleanup.' } },
-        ],
+        name: 'Tailored Taste services',
+        itemListElement: SERVICES.map(service => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: service.label, description: service.body },
+        })),
       },
     },
     {
       '@type': 'WebSite',
-      '@id': 'https://www.mytailoredtaste.com/#website',
+      '@id': `${URL}#website`,
       name: 'Tailored Taste',
-      url: 'https://www.mytailoredtaste.com/',
-      publisher: { '@id': 'https://www.mytailoredtaste.com/#business' },
+      url: URL,
+      publisher: { '@id': `${URL}#business` },
     },
   ],
 };
 
-const learnMoreBtn = { fontSize: '0.85rem', padding: '0.65rem 1.75rem' } as const;
+// The form can only deliver if the inquiry has somewhere to go: the database,
+// or Gaby's inbox. Without either this is a preview and sending is disabled.
+function inquiryConnected(): boolean {
+  const database = Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+  const inbox = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_TO);
+  return database || inbox;
+}
 
-export default function HomePage() {
+export default async function HomePage() {
+  const posts = await getInstagramPosts();
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* HERO */}
-      <section className="hero">
-        <div className="hero-inner">
-          <span className="hero-script">Welcome to</span>
-          <h1>Tailored<br />Taste</h1>
-          <p className="hero-tagline">Flavors True to You</p>
-          <div className="hero-divider"></div>
-          <p className="hero-subtitle">Personalized Meal Prep &amp; Private Chef Experiences</p>
-          <p className="hero-detail">Bringing restaurant-quality meals to homes across Miami-Dade &amp; Broward</p>
-          <div className="btn-group">
-            <Link href="/services" className="btn btn-primary">View Services</Link>
-            <Link href="/contact" className="btn btn-outline">Inquire</Link>
+      {/* Opening: a cookbook spread. The invitation comes first in the
+          source (and on phones); on wide screens the photograph takes the
+          left-hand page. */}
+      <section className="spread" aria-labelledby="opening-heading">
+        <div className="spread-text">
+          <h1 id="opening-heading">Let me make you dinner.</h1>
+          <p className="spread-intro">
+            I’m Gaby Mendez, a Cuban-American private chef in Miami. I plan menus around what you love to eat, shop
+            for groceries, and cook in your home. I also cater dinner parties and cook for multi-day retreats.
+          </p>
+          <div className="spread-actions">
+            <a href="#inquire" className="btn btn-primary">
+              Plan a menu with me
+            </a>
+            <a href="#menus" className="link">
+              See sample menus
+            </a>
+          </div>
+        </div>
+        <figure className="spread-plate">
+          <Photo
+            slot="cake"
+            alt="A white frosted cake dotted with pomegranate seeds and sprigs of thyme, on a glass stand on a weathered wooden table outdoors"
+            sizes="(min-width: 60rem) 52vw, 100vw"
+            priority
+          />
+          <figcaption>Cake with pomegranate and thyme</figcaption>
+        </figure>
+      </section>
+
+      <section className="note" id="meet-gaby" aria-labelledby="note-heading">
+        <div className="note-inner">
+          <Photo
+            slot="gaby"
+            alt="Gaby Mendez in a black chef coat and a white bandana headscarf, smiling over her shoulder"
+            sizes="(min-width: 60rem) 22rem, (min-width: 40rem) 40vw, 70vw"
+            className="note-portrait"
+          />
+          <div className="note-letter">
+            <h2 id="note-heading">A note from Gaby</h2>
+            <p>
+              Tell me about the dish you miss from home, or the lunch you’d happily eat three days in a row. Those
+              are the things I like to know before I write a menu. On a typical weeknight, I serve a hot dinner and
+              pack breakfast and lunch for the next day.
+            </p>
+            <p>
+              I’ve cooked for a professional athlete and for high-net-worth households who value discretion,
+              created fully vegan menus, and prepared meals for families who keep kosher. I also work with
+              clients’ nutritionists to turn their plans into meals they look forward to eating.
+            </p>
+            <p className="signoff">Gaby</p>
+            <p className="section-ask">
+              <a href="#inquire" className="link">
+                Plan a menu with me
+              </a>
+            </p>
           </div>
         </div>
       </section>
 
-      {/* SERVICES PREVIEW */}
-      <section className="section" style={{ background: 'var(--cream)' }}>
-        <div className="container">
-          <div className="section-header" data-animate>
-            <span className="section-script">What I Offer</span>
-            <h2>Every Meal, Made for You</h2>
-            <div className="ornament"><div className="ornament-diamond"></div></div>
-            <p>From weekly meal prep to intimate multi-course dinners—each experience is thoughtfully crafted around your lifestyle and preferences, right here in Miami.</p>
+      <section className="menus" id="menus" aria-labelledby="menus-heading">
+        <div className="menus-inner">
+          <div>
+            <header className="menus-head">
+              <h2 id="menus-heading">A few menus from my kitchen</h2>
+              <p className="menus-sample">Three sample menus, to give you an idea.</p>
+            </header>
+            <div className="menus-card">
+              {SAMPLE_MENUS.map(menu => (
+                <section className="menu" key={menu.occasion}>
+                  <h3>{menu.occasion}</h3>
+                  <ul>
+                    {menu.dishes.map(dish => (
+                      <li key={dish}>{dish}</li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+            <p className="section-ask">
+              <a href="#inquire" className="link">
+                Plan a menu with me
+              </a>
+            </p>
           </div>
-          <div className="services-grid">
-            <div className="service-card" data-animate>
-              <div className="service-icon">✦</div>
-              <h3>Weekly Meal Prep</h3>
-              <p>Customized meals prepared fresh each week—delivered or cooked directly in your home kitchen. No stress, just really good food.</p>
-              <Link href="/services" className="btn btn-outline" style={learnMoreBtn}>Learn More</Link>
-            </div>
-            <div className="service-card" data-animate>
-              <div className="service-icon">✦</div>
-              <h3>Private Chef</h3>
-              <p>Intimate, multi-course dining experiences in the comfort of your own home. Special occasions made unforgettable.</p>
-              <Link href="/services" className="btn btn-outline" style={learnMoreBtn}>Learn More</Link>
-            </div>
-            <div className="service-card" data-animate>
-              <div className="service-icon">✦</div>
-              <h3>Events</h3>
-              <p>Dinner parties, gatherings, and celebrations—beautifully catered and curated so you can enjoy every moment as a guest.</p>
-              <Link href="/services" className="btn btn-outline" style={learnMoreBtn}>Learn More</Link>
-            </div>
+          <div className="menus-plate">
+            <Photo
+              slot="dish"
+              alt="Saucy rice with chicken, peas and red pepper on a white plate, with two halves of lime"
+              sizes="(min-width: 60rem) 38vw, 100vw"
+            />
+            {/* Joins from 60rem, where the menu sheet is tall enough for two. */}
+            <Photo
+              slot="dish-2"
+              alt="A whole roasted fish under slices of lime on a white platter, with dishes of roasted zucchini and browned potatoes"
+              sizes="(min-width: 60rem) 38vw, 1px"
+            />
           </div>
         </div>
       </section>
 
-      {/* QUOTE */}
-      <div className="quote-section">
-        <span className="quote-mark">&quot;</span>
-        <p className="quote-text">Food should feel both exciting and comforting—something you actually look forward to, not just something you check off your list.</p>
-        <p className="quote-attr">— Tailored Taste</p>
+      {/* Four plates edge to edge; two by two on a phone. */}
+      <div className="plates">
+        <Photo
+          slot="row-1"
+          alt="Three plates of meatballs on soft polenta in an orange sauce, spooned with pesto and each topped with a basil leaf"
+          sizes="(min-width: 48rem) 25vw, 50vw"
+        />
+        <Photo
+          slot="row-2"
+          alt="Grey bowls of tagliatelle in a meat sauce, each topped with a basil leaf, around a small dish of grated cheese"
+          sizes="(min-width: 48rem) 25vw, 50vw"
+        />
+        <Photo
+          slot="row-3"
+          alt="A whole fish roasted under a green herb crust on baking paper, with roasted cherry tomatoes on the vine"
+          sizes="(min-width: 48rem) 25vw, 50vw"
+        />
+        <Photo
+          slot="row-4"
+          alt="A terracotta dish of dessert covered in cream and streaked with passion fruit"
+          sizes="(min-width: 48rem) 25vw, 50vw"
+        />
       </div>
 
-      {/* ABOUT PREVIEW */}
-      <section className="section" style={{ background: 'var(--off-white)' }}>
-        <div className="container">
-          <div
-            style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'center' }}
-            className="about-preview-grid"
-          >
-            <div data-animate>
-              <span className="section-script">The Story</span>
-              <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(2rem,3.5vw,2.75rem)', fontWeight: 700, color: 'var(--charcoal)', marginBottom: '1.5rem', lineHeight: 1.2 }}>Born from a Love of Cooking for Others</h2>
-              <p style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: '1.2rem', color: 'var(--charcoal)', lineHeight: 1.85, marginBottom: '1.25rem' }}>Through personalized meal prep and private chef experiences, I focus on creating flavorful, fresh meals that fit seamlessly into your lifestyle.</p>
-              <p style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: '1.15rem', color: 'var(--warm-gray)', lineHeight: 1.8, marginBottom: '2rem' }}>Everything is designed with intention, care, and your preferences in mind.</p>
-            </div>
-            <div data-animate style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-              <div style={{ background: 'var(--burgundy-light)', border: '1px solid var(--border-color)', aspectRatio: '3/4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <span style={{ fontFamily: "'Dancing Script',cursive", fontSize: '1.25rem', color: 'rgba(122,21,48,0.3)' }}>Tailored</span>
+      <section className="services" id="services" aria-labelledby="services-heading">
+        <div className="services-inner">
+          <header className="services-head">
+            <h2 id="services-heading">How I can cook for you</h2>
+            <p>
+              Weekly cooking in Miami. For events and retreats elsewhere in South Florida, send me your dates and
+              location.
+            </p>
+          </header>
+          <dl className="services-list">
+            {SERVICES.map(service => (
+              <div className="service" key={service.slug}>
+                <dt>
+                  <ServiceLink slug={service.slug} label={service.label} />
+                </dt>
+                <dd>{service.body}</dd>
               </div>
-              <div style={{ background: 'var(--green-light)', border: '1px solid var(--border-green)', aspectRatio: '3/4', marginTop: '2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <span style={{ fontFamily: "'Dancing Script',cursive", fontSize: '1.25rem', color: 'rgba(45,78,26,0.3)' }}>Taste</span>
-              </div>
-            </div>
-          </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* MENUS TEASER */}
-      <section className="section" style={{ background: 'var(--cream)' }}>
-        <div className="container">
-          <div className="section-header" data-animate>
-            <span className="section-script green">Explore</span>
-            <h2>Sample Menus</h2>
-            <div className="ornament green"><div className="ornament-diamond"></div></div>
-            <p>Take a look at some of the curated menus Tailored Taste has crafted—from intimate chef&apos;s dinners to weekly meal prep selections.</p>
-          </div>
-          <div style={{ textAlign: 'center' }} data-animate>
-            <Link href="/menus" className="btn btn-green">View Sample Menus</Link>
-          </div>
+      {/* Shown only while there are posts; the footer always carries the profile link. */}
+      {posts.length > 0 && (
+      <section className="lately" aria-labelledby="lately-heading">
+        <div className="lately-inner">
+          <header className="lately-head">
+            <h2 id="lately-heading">Lately, in my kitchen</h2>
+            <a href={INSTAGRAM_URL} className="link" target="_blank" rel="noopener noreferrer">
+              Follow @{INSTAGRAM_HANDLE}
+              <span className="visually-hidden"> on Instagram (opens in a new tab)</span>
+            </a>
+          </header>
+          <ul className="lately-grid">
+              {posts.map(post => (
+                <li key={post.id}>
+                  <a href={post.permalink} target="_blank" rel="noopener noreferrer">
+                    {/* Served by app/ig/[id]/route.ts from our own origin. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/ig/${post.id}`} alt={post.alt} loading="lazy" decoding="async" width={640} height={640} />
+                    <span className="visually-hidden"> (opens on Instagram in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+          </ul>
         </div>
       </section>
+      )}
 
-      {/* CTA */}
-      <div className="cta-section">
-        <span className="cta-script">Let&apos;s Begin</span>
-        <h2>Ready to Experience It?</h2>
-        <p>Let&apos;s talk about how Tailored Taste can bring something special to your table.</p>
-        <Link href="/contact" className="btn btn-outline-green">Start the Conversation</Link>
-      </div>
+      <section className="inquire" id="inquire" aria-labelledby="inquire-heading">
+        <div className="inquire-inner">
+          <header className="inquire-head">
+            <h2 id="inquire-heading">What do you have in mind?</h2>
+            <p className="inquire-intro">
+              A neighborhood, a date, and a little about who’s coming to the table are plenty to get us started.
+              I’ll get back to you within <span className="nowrap">24–48 hours</span>.
+            </p>
+            <p className="inquire-terms">
+              <Link href="/terms" className="link">
+                How booking and payment work
+              </Link>
+            </p>
+          </header>
+          <InquiryForm connected={inquiryConnected()} />
+        </div>
+      </section>
     </>
   );
 }

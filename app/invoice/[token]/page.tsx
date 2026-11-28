@@ -61,7 +61,7 @@ export default async function InvoicePage({
   const footer = (
     <p className="invoice-footer">
       Questions about this invoice? Reply to your email thread or reach out via{' '}
-      <a href="https://www.instagram.com/miaprivatechef" target="_blank" rel="noopener" style={{ color: 'var(--burgundy)' }}>
+      <a href="https://www.instagram.com/miaprivatechef" target="_blank" rel="noopener" className="link">
         Instagram
       </a>
       .<br />
@@ -166,7 +166,7 @@ export default async function InvoicePage({
           <p className="admin-detail-value">
             {invoice.customer_name}
             <br />
-            <span style={{ color: 'var(--warm-gray)' }}>{invoice.customer_email}</span>
+            <span className="text-muted">{invoice.customer_email}</span>
           </p>
           {invoice.description && <p className="admin-note">{invoice.description}</p>}
         </div>
@@ -223,7 +223,7 @@ export default async function InvoicePage({
               <span>Paid</span>
               <span>−{formatCents(invoice.amount_paid_cents, invoice.currency)}</span>
             </div>
-            <div className="invoice-subrow" style={{ fontWeight: 700, color: 'var(--charcoal)' }}>
+            <div className="invoice-subrow invoice-subrow-strong">
               <span>{unpriced ? 'Balance so far' : 'Balance due'}</span>
               <span>{formatCents(Math.max(remaining, 0), invoice.currency)}</span>
             </div>
@@ -234,9 +234,9 @@ export default async function InvoicePage({
 
         {invoice.status === 'paid' ? (
           <>
-            <div className="invoice-status-note success">✦ &nbsp;Paid in full — thank you!</div>
+            <div className="invoice-status-note success">Paid in full — thank you!</div>
             {succeededPayments.length > 0 && (
-              <table className="invoice-items" style={{ marginTop: '1.25rem' }}>
+              <table className="invoice-items invoice-items-payments">
                 <thead>
                   <tr>
                     <th>Payment</th>
@@ -260,7 +260,7 @@ export default async function InvoicePage({
           <>
             {invoice.status === 'deposit_paid' && (
               <div className="invoice-status-note success">
-                ✦ &nbsp;Deposit of {formatCents(invoice.amount_paid_cents, invoice.currency)} received — thank you!
+                Deposit of{formatCents(invoice.amount_paid_cents, invoice.currency)} received — thank you!
               </div>
             )}
             {invoice.deposit_cents && invoice.status !== 'deposit_paid' && (

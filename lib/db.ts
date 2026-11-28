@@ -41,6 +41,18 @@ export async function dbInsert<T>(table: string, row: unknown): Promise<T> {
   return inserted;
 }
 
+// Insert, or replace the row whose `conflictColumn` already holds this value.
+export async function dbUpsert<T>(table: string, row: unknown, conflictColumn: string): Promise<T> {
+  const res = await fetch(url(table, `on_conflict=${conflictColumn}`), {
+    method: 'POST',
+    headers: { ...headers(), Prefer: 'resolution=merge-duplicates,return=representation' },
+    body: JSON.stringify(row),
+  });
+  await assertOk(res, `upsert into ${table}`);
+  const [upserted] = await res.json();
+  return upserted;
+}
+
 // Returns the updated rows. An empty array means the filter matched nothing —
 // callers use this for atomic compare-and-set (e.g. idempotent webhook settling).
 export async function dbUpdate<T>(table: string, query: string, patch: unknown): Promise<T[]> {

@@ -10,6 +10,7 @@ import {
   attachmentExtension,
   formatBytes,
 } from '@/lib/mail-limits';
+import Icon from '@/components/Icon';
 
 interface Props {
   domain: string;
@@ -311,7 +312,7 @@ export default function ComposeEmailForm({ domain, defaults }: Props) {
                   {f.name} <span className="mail-file-size">{formatBytes(f.size)}</span>
                 </span>
                 <button type="button" className="line-item-remove" aria-label={`Remove ${f.name}`} onClick={() => removeFile(i)}>
-                  ×
+                  <Icon name="close" />
                 </button>
               </li>
             ))}
