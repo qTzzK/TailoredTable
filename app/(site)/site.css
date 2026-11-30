@@ -15,7 +15,7 @@
   --rule: #A7BAC6;            /* the fine ink-blue rule; deeper here than in the admin */
 
   font-family: var(--font-serif);
-  font-size: 1.1875rem;
+  font-size: var(--text-reading);
   line-height: 1.6;
   color: var(--ink);
 }
@@ -54,6 +54,7 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 
 /* The one italic voice on the page: Gaby signing her name. */
 .site .signoff {
+  font-family: var(--font-signature);
   font-style: italic;
   font-size: 2rem;
   line-height: 1.2;
@@ -66,7 +67,7 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
   z-index: 20;
   padding: 0.6rem 1rem;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: var(--text-ui);
   font-weight: 600;
   color: var(--on-accent);
   background: var(--accent);
@@ -133,7 +134,7 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
   display: inline-block;
   padding: 0.75rem 0;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: var(--text-ui);
   font-weight: 500;
   line-height: 1.25;
   color: var(--ink);
@@ -151,12 +152,20 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 /* "Inquire" is the one action in the bar, so it is drawn as a small outline
    button: azure, like everything else that asks for a press. */
 .site-nav a.site-nav-action {
+  position: relative;
   padding: 0.4375rem 0.9rem;
   font-weight: 600;
   color: var(--accent);
   border: 1px solid var(--accent);
   border-radius: 2px;
   transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+
+/* The drawn button keeps its size; the area that takes a press is 44px tall. */
+.site-nav a.site-nav-action::after {
+  content: '';
+  position: absolute;
+  inset: -0.5rem 0;
 }
 
 .site-nav a.site-nav-action:hover {
@@ -189,18 +198,35 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
     font-size: 1.5rem;
   }
 
+  /* One row at any ordinary size. With text set very large the two halves
+     stack instead of running off both edges of the screen. */
   .site-nav {
+    flex-wrap: wrap;
     justify-content: center;
-    gap: clamp(1rem, 5vw, 1.75rem);
-    height: var(--masthead-bar);
+    gap: 0 clamp(1rem, 5vw, 1.75rem);
+    min-height: var(--masthead-bar);
     align-items: center;
   }
 
-  .site-nav-list { gap: clamp(1rem, 5vw, 1.75rem); }
+  .site-nav-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 clamp(1rem, 5vw, 1.75rem);
+  }
 
-  .site-nav a { font-size: 0.9375rem; }
+  .site-nav a { font-size: var(--text-compact); white-space: nowrap; }
+
+  /* Each link is as tall as the bar it sits in. */
+  .site-nav a:not(.site-nav-action) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--masthead-bar);
+    padding: 0;
+  }
 
   .site-nav a.site-nav-action { padding: 0.3125rem 0.75rem; }
+
+  .site-nav a.site-nav-action::after { inset: -0.4375rem 0; }
 }
 
 /* ============ PHOTOGRAPHS ============ */
@@ -234,14 +260,14 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
   max-width: 18rem;
   text-align: center;
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: var(--text-compact);
   line-height: 1.4;
   color: var(--ink);
 }
 
 .site .photo-frame-file {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: var(--text-fine);
   color: var(--ink-muted);
   overflow-wrap: anywhere;
 }
@@ -266,11 +292,11 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
   margin-top: 2.25rem;
 }
 
-.site .spread-actions .btn { padding: 0.95rem 1.75rem; font-size: 1.0625rem; }
+.site .spread-actions .btn { padding: 0.95rem 1.75rem; font-size: var(--text-support); }
 
 .site .spread-actions .link {
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: var(--text-support);
   font-weight: 500;
 }
 
@@ -342,13 +368,32 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 
 /* The quiet ask at the end of the note. Under the menus the same words are a
    button (see .menus-ask). */
-.site .section-ask,
 .site .note-letter .section-ask {
   margin-top: 1.75rem;
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: var(--text-support);
   font-weight: 500;
   line-height: 1.4;
+}
+
+/* A text link standing on its own line is one line of type tall. The area
+   that takes a press is 44px, drawn as an invisible box around the words so
+   nothing on the page moves and the focus ring stays close to the text. */
+.site .spread-actions .link,
+.site .section-ask .link,
+.site .inquire-terms .link,
+.site .lately-head .link {
+  position: relative;
+  display: inline-block;
+}
+
+.site .spread-actions .link::after,
+.site .section-ask .link::after,
+.site .inquire-terms .link::after,
+.site .lately-head .link::after {
+  content: '';
+  position: absolute;
+  inset: -0.6875rem 0;
 }
 
 /* ============ A NOTE FROM GABY ============ */
@@ -409,63 +454,212 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
    photograph between them breaks the read, and the carousel follows. */
 .site .menus-plate { display: none; }
 
-
 .site .menus-sample {
   margin-top: 0.9rem;
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: var(--text-support);
   line-height: 1.4;
   color: var(--ink-muted);
 }
 
 /* The menus are set the way a menu is printed: one sheet inside a fine
-   rule, everything centred, a title for each occasion, each dish on its own
-   line and a short rule between menus. */
+   rule. At the top, the week's name between the two arrows that turn it, the
+   meals as tabs, then a short rule and that meal's days. The sheet is a
+   container, so the days set themselves by the room the sheet has, not the
+   screen's. */
 .site .menus-card {
+  container: week / inline-size;
   padding: clamp(2.25rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3.5rem);
   border: 1px solid var(--ink);
   text-align: center;
 }
 
-.site .menu + .menu {
-  margin-top: clamp(2.25rem, 5vw, 3.25rem);
+/* The arrows sit close either side of the week's name, the way a printed
+   header carries its folios; the name's column is fixed so they never move. */
+.site .week-head {
+  display: grid;
+  grid-template-columns: 2.75rem 10.5rem 2.75rem;
+  justify-content: center;
+  align-items: center;
+  column-gap: 0.5rem;
 }
 
-.site .menu + .menu::before {
-  content: '';
-  display: block;
-  width: 3rem;
-  margin: 0 auto clamp(2.25rem, 5vw, 3.25rem);
-  border-top: 1px solid var(--ink);
-}
-
-.site .menu h3 {
+.site .week-title {
   font-family: var(--font-serif);
   font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.125rem);
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.005em;
-  text-wrap: balance;
+  white-space: nowrap;
 }
 
-.site .menu ul {
-  margin-top: 1.25rem;
+/* Arrows drawn in the pressable azure, without a box: on a printed sheet a
+   square frame would read as a widget. The hover fill gives them their size. */
+.site .week-turn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 1.125rem; /* the drawn arrow, 1em of this */
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.site .week-turn:hover { background: var(--panel); color: var(--accent-hover); }
+.site .week-turn:active { color: var(--accent-active); }
+
+.site .week-turn[aria-disabled='true'] {
+  background: transparent;
+  color: var(--rule);
+  cursor: default;
+}
+
+/* The chosen meal sits on the pale linen blue, the site's one state surface. */
+.site .week-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.125rem;
+  margin-top: 1rem;
+}
+
+.site .week-tab {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.site .week-tab:hover { color: var(--accent); }
+
+.site .week-tab[aria-selected='true'] {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+/* The short rule under the tabs, then the chosen meal. The sheet is as tall
+   as that meal: the controls are above it, so a change of length moves only
+   what is below, never the tab just pressed. */
+.site .week-panels {
+  margin-top: clamp(1.5rem, 4vw, 2rem);
+}
+
+.site .week-panels::before {
+  content: '';
+  display: block;
+  width: 3rem;
+  margin: 0 auto clamp(1.5rem, 4vw, 2rem);
+  border-top: 1px solid var(--ink);
+}
+
+.site .week-panel:focus-visible { outline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .site .week-panel:not([hidden]) { animation: week-panel-in 0.35s var(--ease-out); }
+}
+
+@keyframes week-panel-in {
+  from { opacity: 0; }
+}
+
+.site .week-dishes {
+  display: grid;
+  row-gap: 1.5rem;
   list-style: none;
 }
 
-/* Each dish on its own line, with room between courses. */
-.site .menu li {
+/* On a narrow sheet each day is centred like the rest of the sheet: the day,
+   the dish, what comes with it, the estimate. */
+.site .week-dish {
+  display: grid;
+  justify-items: center;
+}
+
+.site .dish-when {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+
+.site .dish-name {
   font-size: clamp(1.1875rem, 1.1rem + 0.45vw, 1.375rem);
-  line-height: 1.35;
+  line-height: 1.3;
   text-wrap: balance;
 }
 
-.site .menu li + li { margin-top: 0.8em; }
+.site .dish-sides {
+  margin-top: 0.2rem;
+  font-size: var(--text-support);
+  line-height: 1.4;
+  color: var(--ink-muted);
+  text-wrap: balance;
+}
+
+.site .dish-macros {
+  margin-top: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: 1.3;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.site .week-note {
+  margin-top: clamp(1.75rem, 4vw, 2.25rem);
+  font-family: var(--font-sans);
+  font-size: var(--text-fine);
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+/* With room, the sheet becomes a ledger: the day in a column of its own on
+   the dish's first line, the days ruled apart. It saves a line a dish. */
+@container week (min-width: 28rem) {
+  .site .week-dishes { row-gap: 0; }
+
+  .site .week-dish {
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    align-items: baseline;
+    justify-items: start;
+    column-gap: 1.25rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--rule);
+    text-align: left;
+  }
+
+  .site .week-dish:first-child { border-top: 0; padding-top: 0; }
+  .site .week-dish:last-child { padding-bottom: 0; }
+
+  .site .dish-when { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+  .site .dish-name,
+  .site .dish-sides,
+  .site .dish-macros { grid-column: 2; }
+
+  .site .dish-name,
+  .site .dish-sides { text-wrap: pretty; }
+}
 
 /* The ask closes the sheet on its own centre line. */
 .site .menus-ask { text-align: center; }
 
-.site .menus-ask .btn { padding: 0.95rem 1.75rem; font-size: 1.0625rem; }
+.site .menus-ask .btn { padding: 0.95rem 1.75rem; font-size: var(--text-support); }
 
 /* From 48rem the plate moves beside the sheet. The heading runs across the
    top so the plate and the sheet start on one line and face each other like
@@ -549,7 +743,7 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
   border-radius: 2px;
   background: transparent;
   color: var(--accent);
-  font-size: 1.125rem;
+  font-size: 1.125rem; /* the drawn arrow, 1em of this */
   cursor: pointer;
   transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
 }
@@ -603,12 +797,17 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 
 .site .service dd { max-width: 38rem; }
 
+/* The title can run to two lines, so the press area is padding on the inline
+   box: it widens what can be pressed without moving the line. */
 .site .service-link {
   display: inline;
+  padding-block: 0.4375rem;
   color: var(--ink);
   text-decoration: none;
   transition: color 0.2s var(--ease-out);
 }
+
+.site .service-link:focus-visible { outline-offset: 0; }
 
 .site .service-link-arrow {
   display: inline-block;
@@ -663,7 +862,7 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 
 .site .lately-head .link {
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: var(--text-support);
   font-weight: 500;
 }
 
@@ -712,7 +911,7 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 .site .inquire-head .inquire-terms {
   margin-top: 1.25rem;
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: var(--text-support);
   font-weight: 500;
   line-height: 1.4;
 }
@@ -735,7 +934,7 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 
 .site .inquiry-form {
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: var(--text-ui);
   line-height: 1.5;
   /* Service links land here, with a little air under the stuck bar. */
   scroll-margin-top: 1.5rem;
@@ -796,7 +995,7 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 .site .inquiry-form [aria-invalid='true']:not(fieldset) { border-color: var(--danger); }
 
 .site .field-error {
-  font-size: 0.9375rem;
+  font-size: var(--text-compact);
   line-height: 1.4;
   color: var(--danger);
 }
@@ -825,7 +1024,7 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 
 .site .inquiry-submit { margin-top: 0.5rem; }
 
-.site .inquiry-submit .btn { padding: 0.95rem 2rem; font-size: 1.0625rem; }
+.site .inquiry-submit .btn { padding: 0.95rem 2rem; font-size: var(--text-support); }
 
 .site .inquiry-next {
   margin-top: 0.9rem;
@@ -858,15 +1057,16 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 
 .site-footer-name {
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: var(--text-ui);
   font-weight: 500;
   line-height: 1.4;
 }
 
 .site-footer-signature {
   margin-top: 0.2rem;
+  font-family: var(--font-signature);
   font-style: italic;
-  font-size: 1.125rem;
+  font-size: var(--text-strong);
   line-height: 1.4;
   color: var(--ink-muted);
 }
@@ -876,13 +1076,13 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
   gap: 1.75rem;
   list-style: none;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: var(--text-ui);
   font-weight: 500;
 }
 
 .site-footer-links a {
   display: inline-block;
-  padding: 0.5rem 0;
+  padding: 0.625rem 0;
   color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -905,20 +1105,14 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
   color: var(--ink-muted);
 }
 
-.site .terms-page {
-  max-width: none;
-  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
-  padding: 0;
-  background: none;
-  border: 0;
-}
+.site .terms-page { margin-top: clamp(2.5rem, 6vw, 4rem); }
 
 .site .terms-intro {
   margin: 0;
   padding: 2rem 0;
   font-family: var(--font-serif);
   font-style: normal;
-  font-size: 1.1875rem;
+  font-size: var(--text-reading);
   line-height: 1.6;
   color: var(--ink);
   border-top: 1px solid var(--rule);
@@ -941,7 +1135,7 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 .site .terms-clause dd {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.1875rem;
+  font-size: var(--text-reading);
   line-height: 1.65;
   color: var(--ink);
 }
@@ -951,7 +1145,7 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
   padding-top: 2rem;
   font-family: var(--font-serif);
   font-style: normal;
-  font-size: 1.1875rem;
+  font-size: var(--text-reading);
   line-height: 1.6;
   color: var(--ink);
   border-top: 1px solid var(--rule);
@@ -960,7 +1154,7 @@ html:has(.site) { scroll-padding-top: calc(4rem + 7px); }
 .site .terms-meta {
   margin: 1.25rem 0 0;
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: var(--text-compact);
   letter-spacing: 0;
   color: var(--ink-muted);
 }

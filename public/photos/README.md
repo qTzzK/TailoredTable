@@ -8,9 +8,28 @@ Every frame is a 4:5 portrait.
 
 | File | Where it appears | What is in it now |
 |---|---|---|
-| `opening.jpg` | Opening, left-hand page; also the link preview image | Three plates of meatballs on polenta with pesto and basil |
+| `opening.jpg` | Opening, left-hand page | Three plates of meatballs on polenta with pesto and basil |
 | `gaby.jpg` | "A note from Gaby" | The chef-coat headshot |
 | `dish.jpg` | Beside the sample menus | Pistachio-crusted white fish on a green purée |
+
+## Replacing a photograph
+
+Save the new file over the old one, under the same name. The site notices the
+change by itself: each photograph's address carries a fingerprint of the file,
+so visitors get the new one straight away even though photographs are
+otherwise kept for a month.
+
+## The link preview
+
+When the site's address is shared in a message, the picture shown is
+`public/link-preview.jpg`: a wide crop (1200 by 630) of `opening.jpg`, centred
+on the front plate. It is made from the opening photograph, so after replacing
+`opening.jpg` run:
+
+    node scripts/make-derived-images.mjs
+
+and commit the new `link-preview.jpg`. To move the crop up or down, change
+`LINK_PREVIEW_FOCUS` at the top of that script.
 
 ## The carousel
 

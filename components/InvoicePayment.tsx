@@ -243,16 +243,20 @@ export default function InvoicePayment({
 
   const hasDeposit = options.some(option => option.type === 'deposit');
 
-  if (paidJustNow) {
+  // One live region for both messages. It is on the page from the first
+  // render, so the change from "checking" to "received" is announced.
+  if (paidJustNow || checkingReturn) {
     return (
-      <div className="invoice-status-note success">
-        Payment received — thank you! A receipt is on its way to your email.
+      <div role="status">
+        {paidJustNow ? (
+          <p className="invoice-status-note success">
+            Payment received — thank you! A receipt is on its way to your email.
+          </p>
+        ) : (
+          <p className="invoice-status-note muted">Checking your payment…</p>
+        )}
       </div>
     );
-  }
-
-  if (checkingReturn) {
-    return <div className="invoice-status-note muted">Checking your payment…</div>;
   }
 
   return (

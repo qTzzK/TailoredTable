@@ -40,11 +40,29 @@
   --disabled-bg: #DCE4E8;
   --disabled-ink: #566770;
 
-  /* Type. The --font-baskervville / --font-source-sans variables are set on
-     <html> by next/font in app/layout.tsx. */
+  /* Type. The --font-baskervville, --font-baskervville-italic and
+     --font-source-sans variables are set on <html> by next/font in
+     app/layout.tsx. */
   --font-serif: var(--font-baskervville), Baskerville, 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  /* The italic: Gaby's sign-off and the "Flavors True to You" line. It is
+     declared on its own in app/layout.tsx so it is not preloaded. Italic text
+     names this stack, so it finds the real italic whether or not next/font
+     gives the two declarations the same family name. */
+  --font-signature: var(--font-baskervville-italic), Baskerville, 'Libre Baskerville', Georgia, 'Times New Roman', serif;
   --font-sans: var(--font-source-sans), system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  /* Type sizes for the interface and the tools, named for what they set.
+     Display sizes (headings, wordmarks, the fluid reading sizes) are written
+     where they are used: each belongs to one element. */
+  --text-micro: 0.75rem;     /* column headers, status pills */
+  --text-fine: 0.8125rem;    /* detail labels, version stamps, mono */
+  --text-small: 0.875rem;    /* hints, notes, second lines, small buttons */
+  --text-compact: 0.9375rem; /* field labels, tables, secondary tool text */
+  --text-ui: 1rem;           /* controls, fields, tool body, navigation */
+  --text-support: 1.0625rem; /* support links, the enlarged site buttons */
+  --text-strong: 1.125rem;   /* tool card headings, totals */
+  --text-reading: 1.1875rem; /* serif prose on the public site */
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -66,7 +84,7 @@ body {
   background-color: var(--ground);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: var(--text-ui);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -90,7 +108,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   gap: 0.5em;
   padding: 0.8rem 1.6rem;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: var(--text-ui);
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: 0.01em;
@@ -131,7 +149,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .btn-sm {
   padding: 0.45rem 0.95rem;
-  font-size: 0.9rem;
+  font-size: var(--text-small);
 }
 
 .btn:disabled,
@@ -165,7 +183,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .form-group > label,
 .field-label {
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: var(--text-compact);
   font-weight: 600;
   line-height: 1.3;
   color: var(--ink);
@@ -176,7 +194,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   width: 100%;
   padding: 0.7rem 0.85rem;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: var(--text-ui);
   line-height: 1.4;
   color: var(--ink);
   background: var(--ground);

@@ -6,6 +6,10 @@
 // TT_PHOTOS (and TT_GALLERY for the carousel) at build time, so this never
 // touches the filesystem at runtime (public/ is not available to serverless
 // functions on Vercel). Restart the dev server after adding a photo.
+//
+// Each entry is "file:version", the version being a short hash of the file's
+// bytes. It rides on the URL (?v=), because optimised photographs are cached
+// for a month: a replaced file gets a new address and is fetched fresh.
 
 export type PhotoSlot = 'opening' | 'gaby' | 'dish';
 
@@ -35,13 +39,36 @@ export const PHOTO_SLOTS: Record<PhotoSlot, PhotoSpec> = {
   },
 };
 
-const present = (process.env.TT_PHOTOS || '').split(',').filter(Boolean);
+/** "a.jpg:1f3c,b.jpg:9d02" as file name to version. */
+function versions(list: string | undefined): Map<string, string> {
+  return new Map(
+    (list || '')
+      .split(',')
+      .filter(Boolean)
+      .map(entry => {
+        const [file, version = ''] = entry.split(':');
+        return [file, version] as const;
+      })
+  );
+}
+
+const versioned = (path: string, version: string | undefined) => (version ? `${path}?v=${version}` : path);
+
+const present = versions(process.env.TT_PHOTOS);
 
 /** Public URL of the photo filling a slot, or null while it is still empty. */
 export function photoSrc(slot: PhotoSlot): string | null {
-  const file = present.find(name => name.replace(/\.[^.]+$/, '').toLowerCase() === slot);
-  return file ? `/photos/${file}` : null;
+  for (const [file, version] of present) {
+    if (file.replace(/\.[^.]+$/, '').toLowerCase() === slot) return versioned(`/photos/${file}`, version);
+  }
+  return null;
 }
+
+/**
+ * The landscape crop of the opening photograph used for link previews, or
+ * null if it has not been made (scripts/make-derived-images.mjs makes it).
+ */
+export const LINK_PREVIEW: string | null = process.env.TT_LINK_PREVIEW || null;
 
 // The carousel between the menus and the services. Photographs live in
 // public/photos/gallery/ and show in the order listed here. To add one, drop
@@ -111,12 +138,12 @@ export const GALLERY: GalleryPhoto[] = [
   },
 ];
 
-const galleryPresent = new Set((process.env.TT_GALLERY || '').split(',').filter(Boolean));
+const galleryPresent = versions(process.env.TT_GALLERY);
 
 /** The carousel's photographs whose files are present, with their URLs. */
 export function galleryPhotos(): (GalleryPhoto & { src: string })[] {
   return GALLERY.filter(photo => galleryPresent.has(photo.file)).map(photo => ({
     ...photo,
-    src: `/photos/gallery/${photo.file}`,
+    src: versioned(`/photos/gallery/${photo.file}`, galleryPresent.get(photo.file)),
   }));
 }

@@ -62,26 +62,115 @@ export function serviceBySlug(slug: string | null | undefined): ServiceOption | 
   return SERVICE_OPTIONS.find(s => s.slug === slug);
 }
 
-export interface SampleMenu {
-  occasion: string;
-  dishes: string[];
+export interface MenuDish {
+  /** When it is served: a day, or a span of days. Left out for things made for the whole week. */
+  when?: string;
+  dish: string;
+  /** What comes with it, set on its own line. */
+  sides?: string;
+  /** Gaby's estimates, per serving. */
+  calories: number;
+  protein: number;
 }
 
-export const SAMPLE_MENUS: SampleMenu[] = [
+export interface MenuMeal {
+  id: 'dinner' | 'lunch' | 'breakfast' | 'snacks';
+  label: string;
+  dishes: MenuDish[];
+}
+
+export interface SampleWeek {
+  title: string;
+  meals: MenuMeal[];
+}
+
+/**
+ * Two real weeks Gaby wrote for a household of two, taken from her menu
+ * sheets. The client's name and the dates are left out on purpose: the site
+ * never says who she cooks for, or when.
+ */
+export const SAMPLE_WEEKS: SampleWeek[] = [
   {
-    occasion: 'Sunday supper',
-    dishes: ['Arroz con pollo a la chorrera', 'Avocado salad with lime and red onion', 'Passion fruit tres leches'],
+    title: 'Week one',
+    meals: [
+      {
+        id: 'dinner',
+        label: 'Dinner',
+        dishes: [
+          { when: 'Monday', dish: 'Creamy truffle chicken breast', sides: 'parmesan mashed potatoes and roasted carrots', calories: 700, protein: 55 },
+          { when: 'Tuesday', dish: 'Coconut-ginger ground beef', sides: 'sautéed bok choy, jasmine rice, lime and crispy shallots', calories: 700, protein: 45 },
+          { when: 'Wednesday', dish: 'Whole roasted branzino', sides: 'lemon-herb potatoes, roasted fennel, cherry tomatoes and salsa verde', calories: 650, protein: 50 },
+          { when: 'Thursday', dish: 'Green chicken enchiladas', sides: 'salsa verde, crema, black beans and cabbage-lime slaw', calories: 700, protein: 50 },
+          { when: 'Friday', dish: 'Pepperoni hot honey Stonefire pizzas', calories: 750, protein: 35 },
+        ],
+      },
+      {
+        id: 'lunch',
+        label: 'Lunch',
+        dishes: [
+          { when: 'Tuesday', dish: 'Chicken Caesar wraps', sides: 'romaine, parmesan, garlic-lemon dressing and crunchy breadcrumbs', calories: 550, protein: 45 },
+          { when: 'Wednesday', dish: 'Green chicken tortilla soup', sides: 'salsa verde, black beans, rice, lime, cilantro and tortilla crunch', calories: 500, protein: 45 },
+          { when: 'Thursday', dish: 'Short rib bulgogi bowl', sides: 'jasmine rice, bok choy, carrots, cucumber, scallions and sesame-ginger sauce', calories: 700, protein: 40 },
+          { when: 'Friday', dish: 'Mexican chicken burrito', sides: 'salsa verde rice, black beans, roasted peppers, avocado crema and cheddar-jack cheese', calories: 650, protein: 50 },
+          { when: 'Saturday', dish: 'Shrimp Caesar pasta salad', sides: 'romaine, parmesan, lemon, garlic and toasted breadcrumbs', calories: 550, protein: 40 },
+        ],
+      },
+      {
+        id: 'breakfast',
+        label: 'Breakfast',
+        dishes: [
+          { when: 'Tuesday', dish: 'Bacon, egg and cheese bagels', calories: 550, protein: 30 },
+          { when: 'Wednesday', dish: 'Breakfast burritos', sides: 'bacon, egg, potato, cheese, salsa verde and avocado', calories: 600, protein: 30 },
+          { when: 'Thursday', dish: 'Tiramisu overnight oats', sides: 'espresso, cocoa and vanilla Greek yogurt', calories: 400, protein: 25 },
+          { when: 'Friday', dish: 'Coconut chia pudding', sides: 'mango and toasted coconut', calories: 350, protein: 8 },
+          { when: 'Saturday', dish: 'Buttermilk protein waffle', sides: 'berry compote', calories: 450, protein: 30 },
+        ],
+      },
+      {
+        id: 'snacks',
+        label: 'Snacks',
+        dishes: [
+          { dish: 'Banana muffins', calories: 200, protein: 4 },
+          { dish: 'Apple-date bark', sides: 'peanut butter, dark chocolate and sea salt', calories: 200, protein: 4 },
+          { dish: 'Smoothie bags', sides: 'banana, mixed berries, spinach, spirulina, chia seeds and protein powder', calories: 425, protein: 33 },
+        ],
+      },
+    ],
   },
   {
-    occasion: 'Lunches for the week',
-    dishes: ['Miso-honey salmon with spicy cucumbers', 'Pistachio pesto chicken with blistered tomatoes'],
-  },
-  {
-    occasion: 'A day on retreat',
-    dishes: [
-      'Mango chia pudding',
-      'Lemon chicken skewers with herbed quinoa',
-      'Chili-lime mahi-mahi with harissa carrots',
+    title: 'Week two',
+    meals: [
+      {
+        id: 'dinner',
+        label: 'Dinner',
+        dishes: [
+          { when: 'Monday', dish: 'Steak', sides: 'cheesy potato gratin and lemon arugula pasta salad', calories: 820, protein: 58 },
+          { when: 'Tuesday', dish: 'Gnocchi alla Sorrentina', sides: 'chicken cutlets, mozzarella, parmesan and simple Caesar salad', calories: 700, protein: 54 },
+          { when: 'Wednesday', dish: 'Steak fried rice', sides: 'egg and scallions', calories: 720, protein: 52 },
+          { when: 'Thursday', dish: 'Beef shepherd’s pie', sides: 'cheddar mashed potatoes, corn and simple Caesar salad', calories: 760, protein: 48 },
+          { when: 'Friday', dish: 'Spaghetti carbonara', sides: 'pancetta, egg, parmesan and black pepper', calories: 780, protein: 42 },
+        ],
+      },
+      {
+        id: 'lunch',
+        label: 'Lunch',
+        dishes: [
+          { when: 'Tuesday', dish: 'Chicken cutlets', sides: 'lemony garlic oven Greek potatoes', calories: 560, protein: 50 },
+          { when: 'Wednesday', dish: 'Creamy chicken gnocchi soup', sides: 'sourdough', calories: 660, protein: 49 },
+          { when: 'Thursday', dish: 'Lemon-butter white fish rice bowl', sides: 'white rice and Caesar dressing', calories: 540, protein: 46 },
+          { when: 'Friday', dish: 'Loaded sweet potato', sides: 'ground beef, cheddar, avocado crema and salsa', calories: 600, protein: 43 },
+          { when: 'Saturday', dish: 'Crispy chicken cutlet bowl', sides: 'lemon arugula pasta salad, parmesan and sourdough croutons', calories: 680, protein: 52 },
+        ],
+      },
+      {
+        id: 'snacks',
+        label: 'Snacks',
+        dishes: [
+          { when: 'Tuesday to Saturday', dish: 'Orange, apple and pineapple juice with lemon', calories: 180, protein: 1 },
+          { dish: 'Banana muffins with milk chocolate chips', calories: 210, protein: 7 },
+          { dish: 'Chocolate-covered strawberries', calories: 100, protein: 2 },
+        ],
+      },
     ],
   },
 ];

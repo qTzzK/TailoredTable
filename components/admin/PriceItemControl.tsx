@@ -116,7 +116,7 @@ export default function PriceItemControl({
         <input type="checkbox" checked={notify} onChange={e => setNotify(e.target.checked)} />
         Email the customer this update
       </label>
-      {error && <p className="admin-error" style={{ margin: '0.5rem 0 0' }}>{error}</p>}
+      {error && <p className="admin-error" role="alert">{error}</p>}
     </div>
   );
 }

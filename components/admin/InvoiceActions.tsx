@@ -56,13 +56,14 @@ export default function InvoiceActions({ invoiceId, status, invoiceUrl, customer
       <h2>Invoice Link &amp; Actions</h2>
 
       <div className="admin-link-row">
-        <input className="admin-link-input" readOnly value={invoiceUrl} onFocus={e => e.currentTarget.select()} />
+        <input className="admin-link-input" aria-label="Invoice link" readOnly value={invoiceUrl} onFocus={e => e.currentTarget.select()} />
         <button type="button" className="btn btn-outline btn-sm" onClick={copyLink}>
           {copied ? 'Copied!' : 'Copy Link'}
         </button>
+        <span className="visually-hidden" role="status">{copied ? 'Invoice link copied' : ''}</span>
       </div>
 
-      <div className="admin-actions-row" style={{ marginTop: '1.25rem' }}>
+      <div className="admin-actions-row">
         {!isFinal && (
           <button
             type="button"
@@ -102,8 +103,8 @@ export default function InvoiceActions({ invoiceId, status, invoiceUrl, customer
         </Link>
       </div>
 
-      {error && <p className="admin-error" style={{ margin: '1rem 0 0' }}>{error}</p>}
-      {notice && <p className="admin-note">{notice}</p>}
+      {error && <p className="admin-error" role="alert">{error}</p>}
+      {notice && <p className="admin-note" role="status">{notice}</p>}
       {status === 'draft' && (
         <p className="admin-note">
           This invoice is a draft — the link already works, so you can preview it before sending.

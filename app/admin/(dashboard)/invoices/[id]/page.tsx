@@ -65,7 +65,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
       <div className="admin-title-row">
         <h1 className="admin-title">
           Invoice #{invoice.invoice_number}{' '}
-          <span className={`status-pill status-${invoice.status}`} style={{ verticalAlign: 'middle' }}>
+          <span className={`status-pill status-${invoice.status}`}>
             {statusLabel(invoice.status)}
           </span>
         </h1>

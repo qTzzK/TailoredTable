@@ -13,6 +13,7 @@ import Icon from '@/components/Icon';
  */
 export default function InvoiceTerms({ terms }: { terms: RenderedTerms }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
 
   // showModal() (not the `open` attribute) is what gives the focus trap,
@@ -21,7 +22,13 @@ export default function InvoiceTerms({ terms }: { terms: RenderedTerms }) {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      // showModal() focuses the first control, which is Close: from there the
+      // arrow keys scroll nothing and Tab jumps to the last line. Start on the
+      // text instead, so it reads from the top and scrolls from the keyboard.
+      bodyRef.current?.focus();
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
@@ -74,7 +81,13 @@ export default function InvoiceTerms({ terms }: { terms: RenderedTerms }) {
             </button>
           </div>
 
-          <div className="invoice-terms-dialog-body">
+          <div
+            className="invoice-terms-dialog-body"
+            ref={bodyRef}
+            tabIndex={0}
+            role="region"
+            aria-label="Full text of the service terms"
+          >
             <p className="invoice-terms-intro">{terms.intro}</p>
             <dl className="invoice-terms-list">
               {terms.clauses.map(clause => (
@@ -86,7 +99,15 @@ export default function InvoiceTerms({ terms }: { terms: RenderedTerms }) {
             </dl>
             <p className="invoice-terms-closing">
               {terms.closing}{' '}
-              <a href="/terms" target="_blank" rel="noopener" className="invoice-terms-link">
+              <a
+                href="/terms"
+                target="_blank"
+                rel="noopener"
+                className="invoice-terms-link"
+                // A label, not a hidden span: an absolutely placed span would
+                // not scroll with this text.
+                aria-label="Full terms (opens in a new tab)"
+              >
                 Full terms
               </a>
             </p>

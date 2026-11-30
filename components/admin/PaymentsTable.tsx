@@ -49,6 +49,9 @@ export function StripeCell({ payment, stripeBase }: { payment: Payment; stripeBa
         href={`${stripeBase}/payments/${encodeURIComponent(payment.stripe_payment_intent_id)}`}
         target="_blank"
         rel="noopener noreferrer"
+        // A label, not a hidden span: this sits in a table that scrolls
+        // sideways, and an absolutely placed span would widen the page.
+        aria-label="Verify in Stripe (opens in a new tab)"
       >
         Verify in Stripe <Icon name="external" />
       </a>

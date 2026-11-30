@@ -33,12 +33,12 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="admin-login-wrap">
+    <main className="admin-login-wrap">
       <div className="admin-login-card">
-        <div className="admin-login-brand">
-          <span className="admin-login-name">Tailored Taste</span>
+        <h1 className="admin-login-brand">
+          <span className="admin-login-name">Tailored Taste</span>{' '}
           <span className="admin-login-tag">Admin</span>
-        </div>
+        </h1>
         <form className="admin-login-form" onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="password">Password</label>
@@ -53,12 +53,12 @@ export default function AdminLoginPage() {
               onChange={e => setPassword(e.target.value)}
             />
           </div>
-          {error && <p className="admin-error">{error}</p>}
+          {error && <p className="admin-error" role="alert">{error}</p>}
           <button type="submit" className="btn btn-primary" disabled={busy}>
             {busy ? 'Signing in…' : 'Sign In'}
           </button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }

@@ -231,13 +231,12 @@ export default function InvoiceForm() {
         ))}
         <button
           type="button"
-          className="btn btn-outline btn-sm"
-          style={{ marginTop: '0.5rem' }}
+          className="btn btn-outline btn-sm line-item-add"
           onClick={() => setItems(prev => (prev.length < 50 ? [...prev, emptyItem()] : prev))}
         >
-          + Add Item
+          <Icon name="plus" /> Add Item
         </button>
-        <p className="form-hint" style={{ marginTop: '0.75rem' }}>
+        <p className="form-hint">
           Tick <strong>TBD</strong> for anything you can&apos;t price yet, like groceries. You set the real price
           later from the invoice page and the customer gets an updated invoice by email.
         </p>
@@ -300,7 +299,7 @@ export default function InvoiceForm() {
             </>
           )}
           {tbdCount > 0 && depositMode === 'none' && (
-            <p className="admin-error" style={{ margin: '0.75rem 0 0' }}>
+            <p className="admin-error">
               TBD items require a deposit — it&apos;s the only thing the customer can pay before you price them.
             </p>
           )}
@@ -339,7 +338,7 @@ export default function InvoiceForm() {
 
       <div className="admin-card">
         <h2>Note to the Customer</h2>
-        <div className="form-group" style={{ marginBottom: 0 }}>
+        <div className="form-group">
           <label htmlFor="notes">Note (optional)</label>
           <textarea
             id="notes"
@@ -355,22 +354,22 @@ export default function InvoiceForm() {
             changes any amount. {notes.length}/2000
           </p>
         </div>
-        <p className="admin-note" style={{ marginTop: '1.25rem' }}>
+        <p className="admin-note">
           Service terms (v{TERMS_VERSION}) are attached to every invoice automatically, with this invoice&apos;s
           dates and amounts filled in. The customer must tick a box accepting them before the Pay button unlocks.{' '}
           <a href="/terms" target="_blank" rel="noopener" className="link">
-            Preview the terms
+            Preview the terms<span className="visually-hidden"> (opens in a new tab)</span>
           </a>
         </p>
       </div>
 
-      {error && <p className="admin-error">{error}</p>}
+      {error && <p className="admin-error" role="alert">{error}</p>}
 
       <div className="admin-actions-row">
         <button type="submit" className="btn btn-primary" disabled={busy}>
           {busy ? 'Creating…' : 'Create Invoice'}
         </button>
-        <p className="admin-note" style={{ marginTop: 0 }}>
+        <p className="admin-note">
           Creating an invoice doesn&apos;t send anything — you&apos;ll get the link and a send button next.
         </p>
       </div>

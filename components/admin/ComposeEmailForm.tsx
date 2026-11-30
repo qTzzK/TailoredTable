@@ -163,7 +163,7 @@ export default function ComposeEmailForm({ domain, defaults }: Props) {
             <p className="admin-detail-value">{sent.attachments.length ? sent.attachments.join(', ') : 'None'}</p>
           </div>
         </div>
-        <div className="admin-actions-row" style={{ marginTop: '1.5rem' }}>
+        <div className="admin-actions-row">
           {defaults.invoiceId && (
             <Link href={`/admin/invoices/${defaults.invoiceId}`} className="btn btn-primary btn-sm">
               Back to invoice
@@ -328,7 +328,7 @@ export default function ComposeEmailForm({ domain, defaults }: Props) {
         <button type="submit" className="btn btn-primary" disabled={busy}>
           {busy ? 'Sending…' : files.length ? `Send with ${files.length} attachment${files.length === 1 ? '' : 's'}` : 'Send Email'}
         </button>
-        {error && <p className="admin-error" style={{ margin: 0 }}>{error}</p>}
+        {error && <p className="admin-error" role="alert">{error}</p>}
       </div>
     </form>
   );

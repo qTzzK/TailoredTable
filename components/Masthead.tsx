@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SAMPLE_MENUS } from '@/lib/site-content';
+import { SAMPLE_WEEKS } from '@/lib/site-content';
 
 // The wordmark sits in the centre with two links either side, in the order
 // the page runs. "Inquire" is the action and is drawn as one. Links are
@@ -15,7 +15,7 @@ export default function Masthead() {
           <ul className="site-nav-list site-nav-start">
             <li><Link href="/#meet-gaby">Meet Gaby</Link></li>
             {/* The menus section is left out while there are no sample menus. */}
-            {SAMPLE_MENUS.length > 0 && <li><Link href="/#menus">Menus</Link></li>}
+            {SAMPLE_WEEKS.length > 0 && <li><Link href="/#menus">Menus</Link></li>}
           </ul>
           <ul className="site-nav-list site-nav-end">
             <li><Link href="/#services">Services</Link></li>

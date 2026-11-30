@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T15:31:52.540Z",
+  "generatedAt": "2026-11-28T23:00:04.196Z",
   "title": "Design System: Tailored Taste",
   "extensions": {
     "colorMeta": {
@@ -56,7 +56,7 @@
         "role": "neutral",
         "displayName": "Muted Ink",
         "canonical": "#566770",
-        "description": "Secondary text: captions, hints, column headers.",
+        "description": "Secondary text: hints, optional marks, column headers.",
         "tonalRamp": [
           "oklch(15% 0.013 231)",
           "oklch(27% 0.019 231)",
@@ -416,7 +416,7 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Menu occasion titles; the closing heading on /terms."
+        "purpose": "The week's name on the menu sheet; the closing heading on /terms."
       },
       "entry": {
         "displayName": "Entry",
@@ -432,21 +432,16 @@
       },
       "dish": {
         "displayName": "Dish",
-        "purpose": "One dish per line on the menu sheet."
+        "purpose": "The dish name on the menu sheet; what comes with it sits under it, smaller and muted."
       },
       "body": {
         "displayName": "Body",
         "purpose": "Prose on the public site."
       },
-      "caption": {
-        "displayName": "Caption",
-        "style": "italic",
-        "purpose": "Under a photograph, in muted ink. Italic."
-      },
       "signoff": {
         "displayName": "Sign-off",
         "style": "italic",
-        "purpose": "Gaby signing her name; 2.25rem in the chef's note. Italic."
+        "purpose": "Gaby signing her name; 2.25rem in the chef's note. Italic, set with --font-signature."
       },
       "nav": {
         "displayName": "Nav",
@@ -458,7 +453,7 @@
       },
       "button": {
         "displayName": "Button",
-        "purpose": "All buttons; 0.9rem on the small button."
+        "purpose": "All buttons; 0.875rem on the small button."
       },
       "label": {
         "displayName": "Label",
@@ -479,6 +474,22 @@
       "column-header": {
         "displayName": "Column header",
         "purpose": "Table headers and status pills in the tools. Uppercase, muted ink."
+      },
+      "detail-label": {
+        "displayName": "Detail label",
+        "purpose": "The small label over a value in the tools (\"Billed to\", \"Subject\"), in muted ink."
+      },
+      "hint": {
+        "displayName": "Hint",
+        "purpose": "Field hints, notes and the second line in a table cell (--text-small)."
+      },
+      "button-small": {
+        "displayName": "Small button",
+        "purpose": "The compact button used across the tools and for \"Read the full terms\"."
+      },
+      "tool-secondary": {
+        "displayName": "Tool secondary",
+        "purpose": "Tables, tabs, errors and other secondary text in the tools (--text-compact)."
       }
     },
     "shadows": [
@@ -506,8 +517,8 @@
       },
       {
         "name": "settle",
-        "value": "tt-settle 0.9s; translateY(0.75rem) to none; delays 0s, 0.06s, 0.14s, 0.22s",
-        "purpose": "Opening spread text children rise into place on load. Starts visible; no opacity change."
+        "value": "tt-settle 0.9s; translateY(0.75rem) to none; delays 0s, 0.08s, 0.18s",
+        "purpose": "The three text children of the opening spread (heading, intro, actions) rise into place on load. Starts visible; no opacity change."
       },
       {
         "name": "unveil",
@@ -559,12 +570,12 @@
       {
         "name": "tablet",
         "value": "48rem",
-        "purpose": "min-width. Note becomes two columns; photograph row goes from two across to four; Instagram grid 4-up."
+        "purpose": "min-width. Note and menus become two columns; carousel plates go from the full width to clamp(17rem, 28vw, 26rem); Instagram grid 4-up."
       },
       {
         "name": "spread",
         "value": "60rem",
-        "purpose": "min-width. Opening spread, menus, services and inquiry become two columns."
+        "purpose": "min-width. Opening spread, services and inquiry become two columns."
       },
       {
         "name": "tools-narrow",
@@ -596,15 +607,15 @@
       "refersTo": "button-danger",
       "description": "Irreversible actions only (voiding an invoice). Shown at the small size used in admin.",
       "html": "<button class=\"ds-btn-danger\" type=\"button\">Void Invoice</button>",
-      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; padding: 0.8rem 1.6rem; font-family: var(--font-sans); font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: 0.01em; text-align: center; text-decoration: none; border: 1px solid transparent; border-radius: 2px; cursor: pointer; transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out); padding: 0.45rem 0.95rem; font-size: 0.9rem; background: transparent; border-color: var(--danger); color: var(--danger); } .ds-btn-danger:hover { background: var(--danger-bg); } .ds-btn-danger:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }"
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; padding: 0.8rem 1.6rem; font-family: var(--font-sans); font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: 0.01em; text-align: center; text-decoration: none; border: 1px solid transparent; border-radius: 2px; cursor: pointer; transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out); padding: 0.45rem 0.95rem; font-size: 0.875rem; background: transparent; border-color: var(--danger); color: var(--danger); } .ds-btn-danger:hover { background: var(--danger-bg); } .ds-btn-danger:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }"
     },
     {
       "name": "Menu Sheet",
       "kind": "custom",
       "refersTo": "menu-sheet",
-      "description": "Sample menus set as one printed sheet: a 1px ink frame, centred, a short ink rule between menus. Not a card.",
-      "html": "<div class=\"ds-menu-sheet\"><section class=\"ds-menu\"><h3>Sunday supper</h3><ul><li>Arroz con pollo a la chorrera</li><li>Avocado salad with lime and red onion</li><li>Passion fruit tres leches</li></ul></section><section class=\"ds-menu\"><h3>Lunches for the week</h3><ul><li>Miso-honey salmon with spicy cucumbers</li><li>Pistachio pesto chicken with blistered tomatoes</li></ul></section></div>",
-      "css": ".ds-menu-sheet { padding: clamp(2.25rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3.5rem); border: 1px solid var(--ink); text-align: center; font-family: var(--font-serif); color: var(--ink); background: var(--ground); } .ds-menu + .ds-menu { margin-top: clamp(2.25rem, 5vw, 3.25rem); } .ds-menu + .ds-menu::before { content: \"\"; display: block; width: 3rem; margin: 0 auto clamp(2.25rem, 5vw, 3.25rem); border-top: 1px solid var(--ink); } .ds-menu h3 { margin: 0; font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.125rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.005em; } .ds-menu ul { margin: 1.25rem 0 0; padding: 0; list-style: none; } .ds-menu li { font-size: clamp(1.1875rem, 1.1rem + 0.45vw, 1.375rem); line-height: 1.35; text-wrap: balance; } .ds-menu li + li { margin-top: 0.8em; }"
+      "description": "Two real weeks set as one printed sheet: a 1px ink frame, the week's name between two drawn arrows, meal tabs, a short ink rule, then that meal's days with the estimate under each dish. Not a card.",
+      "html": "<div class=\"ds-menu-sheet\"><div class=\"ds-week-head\"><button class=\"ds-week-turn\" type=\"button\" aria-label=\"Previous week\" aria-disabled=\"true\">&larr;</button><h3>Week one</h3><button class=\"ds-week-turn\" type=\"button\" aria-label=\"Next week\">&rarr;</button></div><div class=\"ds-week-tabs\" role=\"tablist\" aria-label=\"Meals\"><button role=\"tab\" aria-selected=\"true\">Dinner</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Lunch</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Breakfast</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Snacks</button></div><ul class=\"ds-week-dishes\"><li><span class=\"ds-when\">Monday</span><span class=\"ds-dish\">Creamy truffle chicken breast</span><span class=\"ds-sides\">parmesan mashed potatoes and roasted carrots</span><span class=\"ds-macros\">700&nbsp;cal &middot; 55&nbsp;g protein</span></li><li><span class=\"ds-when\">Wednesday</span><span class=\"ds-dish\">Whole roasted branzino</span><span class=\"ds-sides\">lemon-herb potatoes, roasted fennel, cherry tomatoes and salsa verde</span><span class=\"ds-macros\">650&nbsp;cal &middot; 50&nbsp;g protein</span></li></ul></div>",
+      "css": ".ds-menu-sheet { padding: clamp(2.25rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3.5rem); border: 1px solid var(--ink); text-align: center; font-family: var(--font-serif); color: var(--ink); background: var(--ground); } .ds-week-head { display: grid; grid-template-columns: 2.75rem 10.5rem 2.75rem; justify-content: center; align-items: center; column-gap: 0.5rem; } .ds-week-head h3 { margin: 0; font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.125rem); font-weight: 400; line-height: 1.15; white-space: nowrap; } .ds-week-turn { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 2px; background: transparent; color: var(--accent); font-size: 1.125rem; cursor: pointer; } .ds-week-turn[aria-disabled=\"true\"] { color: var(--rule); } .ds-week-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.125rem; margin-top: 1rem; } .ds-week-tabs button { min-height: 2.75rem; padding: 0.5rem 0.6rem; border: 0; border-radius: 2px; background: transparent; color: var(--ink-muted); font: 500 1rem/1.25 var(--font-sans); } .ds-week-tabs [aria-selected=\"true\"] { background: var(--panel); color: var(--ink); } .ds-week-dishes { display: grid; row-gap: 1.5rem; margin: 2rem 0 0; padding: 2rem 0 0; list-style: none; background: linear-gradient(var(--ink), var(--ink)) top center / 3rem 1px no-repeat; } .ds-week-dishes li { display: grid; justify-items: center; } .ds-when { margin-bottom: 0.35rem; font: 600 0.875rem/1.3 var(--font-sans); letter-spacing: 0.02em; color: var(--ink-muted); } .ds-dish { font-size: clamp(1.1875rem, 1.1rem + 0.45vw, 1.375rem); line-height: 1.3; text-wrap: balance; } .ds-sides { margin-top: 0.2rem; font-size: 1.0625rem; line-height: 1.4; color: var(--ink-muted); text-wrap: balance; } .ds-macros { margin-top: 0.4rem; font: 400 0.875rem/1.3 var(--font-sans); color: var(--ink-muted); font-variant-numeric: tabular-nums; }"
     },
     {
       "name": "Text Field",
@@ -684,7 +695,7 @@
       },
       {
         "name": "The Upright Rule",
-        "body": "Headings, menu titles, dishes and prose are upright Baskervville at weight 400. Italic appears only as a photo caption, Gaby's sign-off, and the \"Flavors True to You\" signature line (footer, invoice header, email header).",
+        "body": "Headings, menu titles, dishes and prose are upright Baskervville at weight 400. Italic appears only as Gaby's sign-off and the \"Flavors True to You\" signature line (footer, invoice header, email header). On the web, italic text sets `font-family: var(--font-signature)` along with `font-style: italic`, so it finds the real italic face however the two declarations are named.",
         "section": "typography"
       },
       {
@@ -717,7 +728,11 @@
       "Do take every colour from a token in `app/base.css` (or `EMAIL` in mail). Add a token named for its job before adding a hex to a component.",
       "Do use azure (`accent`) for buttons and links, with `accent-hover` and `accent-active` for their states.",
       "Do set headings, menu titles, dishes and prose in upright Baskervville at weight 400, and navigation, labels, controls and all of admin in Source Sans 3.",
-      "Do keep italic to a photo caption, Gaby's sign-off and the \"Flavors True to You\" signature line.",
+      "Do keep italic to Gaby's sign-off and the \"Flavors True to You\" signature line, and set it with `--font-signature`.",
+      "Do take interface and tool type sizes from the `--text-*` tokens in `app/base.css`; write a size literally only for a display element that owns it.",
+      "Do give every link and control on the public site a press area at least 44px tall, without changing what is drawn.",
+      "Do mark an error `role=\"alert\"` and a confirmation `role=\"status\"`.",
+      "Do put the \"opens in a new tab\" hint in `aria-label` when the link sits inside something that scrolls; a visually hidden span there widens the page.",
       "Do use the 2px corner on every control, notice, pill and tool card.",
       "Do separate with space first, then one 1px rule: `rule-site` on the public site, `rule` and `rule-soft` in the tools.",
       "Do use the woven stripe exactly twice on a public page: under the masthead and above the footer.",

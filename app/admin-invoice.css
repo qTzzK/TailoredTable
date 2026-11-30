@@ -22,7 +22,13 @@
   max-width: 400px;
 }
 
-.admin-login-brand { text-align: center; margin-bottom: 2rem; }
+/* The page's h1: the name with "Admin" under it. */
+.admin-login-brand {
+  margin-bottom: 2rem;
+  font-size: var(--text-ui);
+  font-weight: 400;
+  text-align: center;
+}
 
 .admin-login-name {
   display: block;
@@ -37,21 +43,28 @@
   display: block;
   color: var(--ink-muted);
   margin-top: 0.25rem;
-  font-size: 0.875rem;
+  font-size: var(--text-small);
 }
 
 /* Field, optional error and a full-width button, evenly spaced. Without the
    grid the lone .form-group is :last-of-type, loses its margin, and the
    button sits flush against the password field. */
 .admin-login-form { display: grid; gap: 1.25rem; }
-.admin-login-form .form-group,
-.admin-login-form .admin-error { margin: 0; }
+.admin-login-form .form-group { margin: 0; }
 
+/* An error carries no margin of its own; where it sits sets the space. */
 .admin-error {
   color: var(--danger);
-  font-size: 0.94rem;
-  margin: -0.5rem 0 1.25rem;
+  font-size: var(--text-compact);
+  margin: 0;
 }
+
+/* Between the last card and the submit row. */
+.admin-form > .admin-error { margin: -0.5rem 0 1.25rem; }
+
+/* Under a card's actions, or under the deposit field. */
+.admin-card > .admin-error { margin-top: 1rem; }
+.admin-card .form-group > .admin-error { margin-top: 0.75rem; }
 
 .admin-shell { min-height: 100vh; background: var(--ground); }
 
@@ -77,7 +90,7 @@
 
 .admin-header-brand span {
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   color: var(--ink-muted);
   margin-left: 0.5rem;
 }
@@ -111,7 +124,7 @@
 }
 
 .admin-tab {
-  font-size: 0.94rem;
+  font-size: var(--text-compact);
   color: var(--ink-muted);
   text-decoration: none;
   padding: 0.55rem 1rem;
@@ -142,13 +155,13 @@
 .admin-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.94rem;
+  font-size: var(--text-compact);
   font-variant-numeric: tabular-nums;
 }
 
 .admin-table th {
   text-align: left;
-  font-size: 0.75rem;
+  font-size: var(--text-micro);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -181,7 +194,7 @@
 .admin-table a:hover { color: var(--accent-hover); text-decoration: underline; }
 
 /* The second, quieter line in a cell: the email under a customer's name. */
-.admin-cell-sub { color: var(--ink-muted); font-size: 0.875rem; }
+.admin-cell-sub { color: var(--ink-muted); font-size: var(--text-small); }
 
 .admin-empty {
   padding: 3rem 1.5rem;
@@ -194,7 +207,7 @@
 
 .status-pill {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: var(--text-micro);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: 0.06em;
@@ -222,7 +235,7 @@
 }
 
 .admin-card h2 {
-  font-size: 1.125rem;
+  font-size: var(--text-strong);
   font-weight: 600;
   line-height: 1.3;
   color: var(--ink);
@@ -236,7 +249,7 @@
 }
 
 .admin-detail-label {
-  font-size: 0.8125rem;
+  font-size: var(--text-fine);
   font-weight: 600;
   line-height: 1.3;
   color: var(--ink-muted);
@@ -261,21 +274,29 @@
   flex: 1;
   min-width: 240px;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: var(--text-fine);
   padding: 0.55rem 0.7rem;
   background: var(--panel);
 }
 
 .admin-actions-row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
 
+/* In a card the actions sit under the thing they act on. A note in the row
+   sits beside the button; a note closing a card sits clear of its field. */
+.admin-card > :not(h2, .admin-actions-row) + .admin-actions-row { margin-top: 1.25rem; }
+.admin-actions-row > .admin-note { margin-top: 0; }
+.admin-card > .form-group + .admin-note { margin-top: 1.25rem; }
+
+.admin-title .status-pill { vertical-align: middle; }
+
 .admin-note {
   color: var(--ink-muted);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   margin-top: 0.75rem;
 }
 
 .admin-banner {
-  font-size: 0.94rem;
+  font-size: var(--text-compact);
   padding: 0.8rem 1rem;
   border: 1px solid var(--warning-border);
   border-radius: 2px;
@@ -301,7 +322,7 @@
   border: 1px solid var(--field-border);
   border-radius: 2px;
   color: var(--ink-muted);
-  font-size: 1rem;
+  font-size: 1rem; /* the drawn close mark, 1em of this */
   line-height: 1;
   cursor: pointer;
   height: 36px;
@@ -309,6 +330,9 @@
 }
 
 .line-item-remove:hover { color: var(--danger); border-color: var(--danger); }
+
+.line-item-add { margin-top: 0.5rem; }
+.line-item-add + .form-hint { margin-top: 0.75rem; }
 
 /* Fields, labels and textareas come from base.css. Only real differences in
    size live here. */
@@ -321,7 +345,7 @@
 .mail-from-row input { flex: 1; min-width: 0; }
 .mail-from-domain { color: var(--ink-muted); white-space: nowrap; }
 
-.admin-form input[type='file'] { font-size: 0.94rem; }
+.admin-form input[type='file'] { font-size: var(--text-compact); }
 
 .mail-files { list-style: none; padding: 0; margin: 0.75rem 0 0; }
 .mail-files li {
@@ -331,23 +355,20 @@
   gap: 1rem;
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--rule-soft);
-  font-size: 0.94rem;
+  font-size: var(--text-compact);
   font-variant-numeric: tabular-nums;
 }
 .mail-files .mail-file-size { color: var(--ink-muted); margin-left: 0.4rem; }
-.mail-files .mail-files-total { border-bottom: 0; color: var(--ink-muted); font-size: 0.875rem; }
+.mail-files .mail-files-total { border-bottom: 0; color: var(--ink-muted); font-size: var(--text-small); }
 
 .mail-sent-card { border-color: var(--success-border); }
 .mail-sent-card h2 { color: var(--success); }
-
-.mail-status-sent { color: var(--success); }
-.mail-status-failed { color: var(--danger); white-space: normal; }
 
 .admin-total-row {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  font-size: 1.05rem;
+  font-size: var(--text-support);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   padding-top: 1rem;
@@ -367,7 +388,7 @@
 .deposit-toggle { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
 
 .deposit-toggle button {
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   font-weight: 600;
   line-height: 1.25;
   padding: 0.45rem 0.9rem;
@@ -407,9 +428,9 @@
 
 .invoice-brand-tag {
   display: block;
-  font-family: var(--font-serif);
+  font-family: var(--font-signature);
   font-style: italic;
-  font-size: 0.95rem;
+  font-size: var(--text-compact);
   color: var(--ink-muted);
   margin-top: 0.2rem;
 }
@@ -443,7 +464,7 @@
   color: var(--ink);
 }
 
-.invoice-meta { color: var(--ink-muted); font-size: 0.94rem; text-align: right; }
+.invoice-meta { color: var(--ink-muted); font-size: var(--text-compact); text-align: right; }
 
 .invoice-billto { margin-bottom: 1.5rem; }
 
@@ -456,7 +477,7 @@
 
 .invoice-items th {
   text-align: left;
-  font-size: 0.75rem;
+  font-size: var(--text-micro);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -475,7 +496,7 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  font-size: 1.125rem;
+  font-size: var(--text-strong);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
@@ -486,7 +507,7 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  font-size: 0.94rem;
+  font-size: var(--text-compact);
   font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
   padding-top: 0.35rem;
@@ -525,7 +546,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 0.94rem;
+  font-size: var(--text-compact);
   margin: 0.75rem auto 0;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -537,7 +558,7 @@
 .invoice-footer {
   text-align: center;
   color: var(--ink-muted);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   margin-top: 2rem;
 }
 

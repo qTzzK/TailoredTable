@@ -131,7 +131,7 @@ const LABEL = `font-size:13px;font-weight:bold;color:${EMAIL.muted};`;
 
 export function wrap(content: string): string {
   return `
-  <div style="background:${EMAIL.ground};padding:32px 16px;font-family:${EMAIL.sans};color:${EMAIL.ink};">
+  <div lang="en" style="background:${EMAIL.ground};padding:32px 16px;font-family:${EMAIL.sans};color:${EMAIL.ink};">
     <div style="max-width:560px;margin:0 auto;background:${EMAIL.ground};border:1px solid ${EMAIL.rule};padding:36px 32px;">
       <div style="text-align:center;margin-bottom:28px;">
         <div style="${HEADING}font-size:26px;color:${EMAIL.ink};">Tailored Taste</div>

@@ -22,6 +22,8 @@ import { buildTerms } from '@/lib/terms';
 import { hasUnpricedItems, lineAmountCents } from '@/lib/types';
 import type { Invoice, InvoiceStatus, Payment } from '@/lib/types';
 import Icon from '@/components/Icon';
+import '../../admin-invoice.css';
+import '../../terms-invoice-extras.css';
 
 export const metadata: Metadata = {
   title: 'Component kit (dev)',
@@ -575,8 +577,8 @@ export default function DevKitPage() {
                   <Icon name="close" />
                 </button>
               </div>
-              <button type="button" className="btn btn-outline btn-sm" style={{ marginTop: '0.5rem' }}>
-                + Add Item
+              <button type="button" className="btn btn-outline btn-sm line-item-add">
+                <Icon name="plus" /> Add Item
               </button>
               <div className="admin-total-row">
                 <span>Priced so far</span>

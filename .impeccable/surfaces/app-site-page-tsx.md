@@ -27,5 +27,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Unresolved
 
+- The three invented sample menus were replaced on 2026-11-30 by two real weeks from Gaby's client menu sheets (name and dates removed), shown one meal at a time with meal tabs and a week turn, so the sheet stays about one menu tall.
+
 - Photographs are Gaby's own, cropped from the set she supplied (slots in `public/photos/README.md`). No photograph is captioned (captions removed 2026-11-28). The row of four became a carousel on 2026-11-28 (cake, tagliatelle, herb-crusted fish, passion-fruit dessert), so more of her photographs can join it from `public/photos/gallery/`. It moves only when the visitor moves it, so it adds no second authored animation.
 - Instagram feed needs the account token before it shows posts. Until then the "Lately, in my kitchen" section is not rendered; the footer carries the profile link.

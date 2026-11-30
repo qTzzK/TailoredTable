@@ -87,7 +87,7 @@ export default function PhotoCarousel({ photos, label }: { photos: CarouselPhoto
   return (
     <section className="carousel" aria-label={label}>
       {/* role="list" because Safari drops list semantics when list-style is none. */}
-      <ul className="carousel-track" ref={track} id={trackId} tabIndex={0} role="list">
+      <ul className="carousel-track" ref={track} id={trackId} tabIndex={0} role="list" aria-label={label}>
         {photos.map(photo => (
           <li className="carousel-plate" key={photo.src}>
             <div className="photo-frame">

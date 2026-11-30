@@ -4,9 +4,10 @@ import InquiryForm from '@/components/InquiryForm';
 import Photo from '@/components/Photo';
 import PhotoCarousel from '@/components/PhotoCarousel';
 import ServiceLink from '@/components/ServiceLink';
+import WeekMenu from '@/components/WeekMenu';
 import { getInstagramPosts } from '@/lib/instagram';
-import { galleryPhotos, photoSrc } from '@/lib/photos';
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL, SAMPLE_MENUS, SERVICES } from '@/lib/site-content';
+import { LINK_PREVIEW, galleryPhotos, photoSrc } from '@/lib/photos';
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, SAMPLE_WEEKS, SERVICES } from '@/lib/site-content';
 
 // Re-rendered hourly so the Instagram feed stays current.
 export const revalidate = 3600;
@@ -20,6 +21,10 @@ const openingPhoto = photoSrc('opening');
 const OPENING_ALT =
   'Three plates of meatballs on soft polenta in an orange sauce, spooned with pesto and each topped with a basil leaf';
 
+// The link preview is cropped to the front plate.
+const LINK_PREVIEW_ALT =
+  'A plate of meatballs on soft polenta in an orange sauce, spooned with pesto and topped with a basil leaf';
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -29,10 +34,16 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: URL,
-    ...(openingPhoto ? { images: [{ url: openingPhoto, alt: OPENING_ALT }] } : {}),
+    // A 1200 by 630 crop of the opening photograph: link previews are
+    // landscape and would cut the 4:5 plate wherever they liked.
+    ...(LINK_PREVIEW
+      ? { images: [{ url: LINK_PREVIEW, width: 1200, height: 630, alt: LINK_PREVIEW_ALT }] }
+      : openingPhoto
+        ? { images: [{ url: openingPhoto, alt: OPENING_ALT }] }
+        : {}),
   },
   twitter: {
-    card: openingPhoto ? 'summary_large_image' : 'summary',
+    card: LINK_PREVIEW || openingPhoto ? 'summary_large_image' : 'summary',
     title: TITLE,
     description: DESCRIPTION,
   },
@@ -104,7 +115,7 @@ export default async function HomePage() {
             <a href="#inquire" className="btn btn-primary">
               Plan a menu with me
             </a>
-            {SAMPLE_MENUS.length > 0 && (
+            {SAMPLE_WEEKS.length > 0 && (
               <a href="#menus" className="link">
                 See sample menus
               </a>
@@ -126,7 +137,8 @@ export default async function HomePage() {
           <Photo
             slot="gaby"
             alt="Gaby Mendez in a black chef coat and a white bandana headscarf, smiling over her shoulder"
-            sizes="(min-width: 60rem) 22rem, (min-width: 40rem) 40vw, 70vw"
+            // A 20rem column from 48rem; a 12rem plate above the letter below that.
+            sizes="(min-width: 48rem) 20rem, 12rem"
             className="note-portrait"
           />
           <div className="note-letter">
@@ -151,15 +163,15 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {SAMPLE_MENUS.length > 0 && (
+      {SAMPLE_WEEKS.length > 0 && (
         <section className="menus" id="menus" aria-labelledby="menus-heading">
           {/* Source order is the phone order: heading, the sheet, then the
               ask, so the section ends on the invitation. The plate shows only
               from 48rem, where the grid sets it beside the sheet. */}
           <div className="menus-inner">
             <header className="menus-head">
-              <h2 id="menus-heading">A few menus from my kitchen</h2>
-              <p className="menus-sample">Three sample menus, to give you an idea.</p>
+              <h2 id="menus-heading">A week from my kitchen</h2>
+              <p className="menus-sample">Real menus from a household of two I cook for each week.</p>
             </header>
             <div className="menus-plate">
               <Photo
@@ -169,16 +181,7 @@ export default async function HomePage() {
               />
             </div>
             <div className="menus-card">
-              {SAMPLE_MENUS.map((menu, i) => (
-                <section className="menu" key={i}>
-                  <h3>{menu.occasion}</h3>
-                  <ul role="list">
-                    {menu.dishes.map((dish, j) => (
-                      <li key={j}>{dish}</li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
+              <WeekMenu weeks={SAMPLE_WEEKS} />
             </div>
             <p className="menus-ask">
               <a href="#inquire" className="btn btn-outline">

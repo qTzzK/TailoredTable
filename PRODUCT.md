@@ -46,9 +46,10 @@ One named chef, cooking her own Cuban-American food, who writes each menu from w
 
 ## Evidence on Hand
 
-- Supplied copy for every public section (opening, chef's note, three sample menus, four services, inquiry).
+- Supplied copy for every public section (opening, chef's note, four services, inquiry).
+- Two real weekly menus Gaby wrote for a current private-chef client (household of two), from her PDF menu sheets; shown on the site with the client's name and the dates removed.
 - Instagram account @miaprivatechef.
-- Photographs are not yet in the repository; slots are listed in `public/photos/README.md`. Until they arrive the page shows labelled empty frames. Do not substitute stock or generated images.
+- Gaby's own photographs are in the repository: the three slots (opening, her portrait, the dish beside the menus) and the carousel set in `public/photos/gallery/`, all listed in `public/photos/README.md`. A slot without its file shows a labelled empty frame. Do not substitute stock or generated images.
 - No testimonials, press, client names, or pricing exist to show. Do not invent them.
 
 ## Product Principles

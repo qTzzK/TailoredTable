@@ -1,17 +1,30 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { NextConfig } from 'next';
-import { SAMPLE_MENUS } from './lib/site-content';
+import { SAMPLE_WEEKS } from './lib/site-content';
 
 const isDev = process.env.NODE_ENV === 'development';
 
+// A short hash of a file's bytes. It rides on the photograph's URL, so a file
+// replaced under the same name gets a new address.
+const version = (file: string) => createHash('sha1').update(readFileSync(file)).digest('hex').slice(0, 8);
+
 // Photographs present in public/photos, inlined at build time for lib/photos.ts
-// (public/ is not readable from serverless functions at runtime).
+// (public/ is not readable from serverless functions at runtime). Each entry
+// is "file:version".
 const listImages = (dir: string) =>
-  existsSync(dir) ? readdirSync(dir).filter(name => /\.(jpe?g|png|webp|avif)$/i.test(name)) : [];
+  existsSync(dir)
+    ? readdirSync(dir)
+        .filter(name => /\.(jpe?g|png|webp|avif)$/i.test(name))
+        .map(name => `${name}:${version(join(dir, name))}`)
+    : [];
 const photos = listImages(join(process.cwd(), 'public', 'photos'));
 // The carousel's photographs, in public/photos/gallery.
 const gallery = listImages(join(process.cwd(), 'public', 'photos', 'gallery'));
+// The landscape crop of the opening photograph for link previews, if made.
+const linkPreviewFile = join(process.cwd(), 'public', 'link-preview.jpg');
+const linkPreview = existsSync(linkPreviewFile) ? `/link-preview.jpg?v=${version(linkPreviewFile)}` : '';
 
 // Content-Security-Policy: 'self' everywhere, plus the exact Stripe origins
 // the site talks to. Fonts are self-hosted by next/font and Instagram images
@@ -48,6 +61,16 @@ const nextConfig: NextConfig = {
   env: {
     TT_PHOTOS: photos.join(','),
     TT_GALLERY: gallery.join(','),
+    TT_LINK_PREVIEW: linkPreview,
+  },
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    // A month, in place of the default minute. Safe because every photograph's
+    // URL carries a hash of its bytes (see `version` above).
+    minimumCacheTTL: 60 * 60 * 24 * 31,
+    // Only the site's own photographs go through the optimiser; the ?v= query
+    // is allowed because `search` is left unset.
+    localPatterns: [{ pathname: '/photos/**' }],
   },
   async headers() {
     return [
@@ -62,7 +85,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // The menus section is left out while there are no sample menus.
-      { source: '/menus', destination: SAMPLE_MENUS.length > 0 ? '/#menus' : '/', permanent: SAMPLE_MENUS.length > 0 },
+      { source: '/menus', destination: SAMPLE_WEEKS.length > 0 ? '/#menus' : '/', permanent: SAMPLE_WEEKS.length > 0 },
       { source: '/services', destination: '/#services', permanent: true },
       { source: '/contact', destination: '/#inquire', permanent: true },
       { source: '/about', destination: '/#meet-gaby', permanent: true },

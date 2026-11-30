@@ -9,6 +9,8 @@ import { balanceDuePhrase, buildTerms, termsPlainText } from '@/lib/terms';
 import { termsDigest } from '@/lib/terms-digest';
 import { hasUnpricedItems, lineAmountCents } from '@/lib/types';
 import type { Payment } from '@/lib/types';
+import '../../admin-invoice.css';
+import '../../terms-invoice-extras.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -62,7 +64,7 @@ export default async function InvoicePage({
     <p className="invoice-footer">
       Questions about this invoice? Reply to your email thread or reach out via{' '}
       <a href="https://www.instagram.com/miaprivatechef" target="_blank" rel="noopener" className="link">
-        Instagram
+        Instagram<span className="visually-hidden"> (opens in a new tab)</span>
       </a>
       .<br />
       Payments are processed securely by Stripe.
@@ -72,18 +74,18 @@ export default async function InvoicePage({
   // Void: nothing but the notice — no amounts, no payment UI.
   if (invoice.status === 'void') {
     return (
-      <div className="invoice-shell">
+      <main className="invoice-shell">
         {brand}
         <div className="invoice-card">
           <div className="invoice-card-header">
-            <span className="invoice-number">Invoice</span>
+            <h1 className="invoice-number">Invoice</h1>
           </div>
           <div className="invoice-status-note muted">
             This invoice is no longer active. Please contact Tailored Taste with any questions.
           </div>
         </div>
         {footer}
-      </div>
+      </main>
     );
   }
 
@@ -132,7 +134,7 @@ export default async function InvoicePage({
   );
 
   return (
-    <div className="invoice-shell">
+    <main className="invoice-shell">
       {/* Opens the Stripe connections during HTML parse rather than at
           hydration, so the checkout iframe has a warm socket to load over. */}
       <link rel="preconnect" href="https://js.stripe.com" />
@@ -140,7 +142,7 @@ export default async function InvoicePage({
       {brand}
       <div className="invoice-card">
         <div className="invoice-card-header">
-          <span className="invoice-number">Invoice</span>
+          <h1 className="invoice-number">Invoice</h1>
           <div className="invoice-meta">
             Issued {fmtDate(invoice.created_at)}
             {terms.serviceDateLabel && (
@@ -260,7 +262,7 @@ export default async function InvoicePage({
           <>
             {invoice.status === 'deposit_paid' && (
               <div className="invoice-status-note success">
-                Deposit of{formatCents(invoice.amount_paid_cents, invoice.currency)} received — thank you!
+                Deposit of {formatCents(invoice.amount_paid_cents, invoice.currency)} received — thank you!
               </div>
             )}
             {invoice.deposit_cents && invoice.status !== 'deposit_paid' && (
@@ -296,6 +298,6 @@ export default async function InvoicePage({
         )}
       </div>
       {footer}
-    </div>
+    </main>
   );
 }
